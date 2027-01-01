@@ -13,6 +13,14 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const TARGET_DIR = path.join(os.homedir(), '.gemini', 'config', 'plugins', 'busy-agy');
 const DATA_DIR = path.join(os.homedir(), '.gemini', 'busy-agy');
 
+// Not fs.cpSync: on Windows, Node 22 copies folders to the wrong place when the
+// home folder has accented letters in its name.
+function copy(src, dest) {
+  if (!fs.statSync(src).isDirectory()) return fs.copyFileSync(src, dest);
+  fs.mkdirSync(dest, { recursive: true });
+  for (const name of fs.readdirSync(src)) copy(path.join(src, name), path.join(dest, name));
+}
+
 function stop(action, err) {
   console.error(`Could not ${action} Busy Agy: ${err.message}`);
   console.error('Quit Antigravity completely, then run this command again.');
@@ -54,7 +62,7 @@ try {
   for (const entry of FILES_TO_COPY) {
     const src = path.join(ROOT_DIR, entry);
     if (!fs.existsSync(src)) continue;
-    fs.cpSync(src, path.join(TARGET_DIR, entry), { recursive: true, force: true });
+    copy(src, path.join(TARGET_DIR, entry));
   }
 } catch (err) {
   stop('install', err);
