@@ -1,0 +1,19 @@
+{
+  "id": "busy-agy-light",
+  "label": "Busy Agy",
+  "mode": "light",
+  "seeds": {
+    "background": "#f8f9fc",
+    "foreground": "#151821",
+    "primary": "#2563eb",
+    "primaryForeground": "#ffffff",
+    "codeForeground": "#1d4ed8"
+  },
+  "wallpapers": {
+    "chatColumn": {
+      "src": "assets/chat-mascot.svg",
+      "rendering": "pixelated",
+      "opacity": 1
+    }
+  }
+}

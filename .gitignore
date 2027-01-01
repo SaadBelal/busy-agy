@@ -1,0 +1,12 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node / logs
+node_modules/
+npm-debug.log*
+*.tmp
+
+# Local state
+state.json

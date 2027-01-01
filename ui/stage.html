@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Busy Agy — Interactive 1C Pixel Antigravity Mascot</title>
+  <style>
+    :root {
+      --bg: var(--color-background-primary, #131316);
+      --surface: var(--color-background-secondary, #1b1c22);
+      --surface-alt: var(--color-background-tertiary, #24262f);
+      --fg: var(--color-text-primary, #eef1f7);
+      --muted: var(--color-text-secondary, #9aa2b1);
+      --border: var(--color-border-primary, rgba(255, 255, 255, 0.12));
+      --accent: #4a90fa;
+      --accent-fg: #ffffff;
+      --font: var(--font-sans, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    }
+
+    html[data-theme="light"] {
+      --bg: var(--color-background-primary, #f7f8fb);
+      --surface: var(--color-background-secondary, #ffffff);
+      --surface-alt: var(--color-background-tertiary, #eef1f6);
+      --fg: var(--color-text-primary, #14171f);
+      --muted: var(--color-text-secondary, #5b6475);
+      --border: var(--color-border-primary, rgba(15, 23, 42, 0.12));
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--fg);
+      font-family: var(--font);
+      font-size: 13px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.standalone {
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 6px 2px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11.5px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 120ms ease, border-color 120ms ease, color 120ms ease, transform 80ms ease;
+    }
+
+    .pill:hover { border-color: var(--accent); }
+    .pill:active { transform: scale(0.96); }
+
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+    }
+
+    .stage-box {
+      position: relative;
+      width: 100%;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .canvas-row {
+      position: relative;
+      width: 100%;
+      height: 136px;
+      margin-bottom: -8px;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    canvas {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      width: 100%;
+      max-width: 500px;
+      height: 136px;
+      pointer-events: auto;
+      cursor: grab;
+    }
+
+    canvas.dragging { cursor: grabbing; }
+
+    .composer {
+      position: relative;
+      z-index: 1;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 12px 14px 10px;
+    }
+
+    .prompt-line {
+      min-height: 26px;
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .composer-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+    }
+
+    .composer-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 7px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      font-weight: 500;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .composer-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .status-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 190px;
+    }
+
+    .send-btn {
+      width: 26px;
+      height: 26px;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--accent-fg);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .toys, .wardrobe {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .hint-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .compact .wardrobe { display: none; }
+  </style>
+</head>
+<body>
+  <div id="root" class="wrap">
+    <div class="bar">
+      <div id="act-pills" class="pills" role="tablist" aria-label="Busy Agy animation state">
+        <button class="pill" data-act="idle">Idle</button>
+        <button class="pill" data-act="thinking">Thinking</button>
+        <button class="pill" data-act="coding">Coding</button>
+        <button class="pill" data-act="reading">Reading</button>
+        <button class="pill" data-act="searching">Searching</button>
+        <button class="pill" data-act="running">Terminal</button>
+        <button class="pill" data-act="swarm">Swarm</button>
+        <button class="pill" data-act="done">Done</button>
+      </div>
+      <span id="pet-badge" class="hint-mono">drag · click · pet</span>
+    </div>
+
+    <div class="stage-box">
+      <div class="canvas-row">
+        <canvas id="stage" width="500" height="136" title="Click to hop, double-click to flip, drag to toss, rub head to pet!"></canvas>
+      </div>
+
+      <div class="composer">
+        <div id="prompt-line" class="prompt-line">Ask anything, @ to mention, / for workflows</div>
+        <div class="composer-foot">
+          <div class="composer-left">
+            <span class="chip">+</span>
+            <span class="chip"><span class="dot"></span>Antigravity</span>
+          </div>
+          <div class="composer-right">
+            <span id="status-mono" class="status-mono">idle</span>
+            <button id="next-btn" class="send-btn" type="button" title="Cycle animation">↑</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Toys Row -->
+    <div class="toys">
+      <div class="pills">
+        <button id="star-btn" class="pill" type="button">★ Feed Star</button>
+        <button id="rocket-btn" class="pill" type="button">▲ Launch Rocket</button>
+        <button id="flip-btn" class="pill" type="button">↻ Backflip</button>
+        <button id="zerog-btn" class="pill" type="button">0G Drift</button>
+      </div>
+      <div class="pills">
+        <button id="sub-minus" class="pill" type="button" title="Fewer swarm minis">− Mini</button>
+        <button id="sub-plus" class="pill" type="button" title="More swarm minis">+ Mini</button>
+      </div>
+    </div>
+
+    <!-- Wardrobe Row -->
+    <div class="wardrobe">
+      <div id="hat-pills" class="pills" aria-label="Busy Agy hats and accessories">
+        <button class="pill" data-hat="none">1C Pure</button>
+        <button class="pill" data-hat="wizard">Wizard</button>
+        <button class="pill" data-hat="pirate">Pirate</button>
+        <button class="pill" data-hat="crown">Crown</button>
+        <button class="pill" data-hat="headphones">Headphones</button>
+        <button class="pill" data-hat="halo">Halo</button>
+        <button class="pill" data-hat="orbit">Orbit Ring</button>
+      </div>
+      <button id="glint-btn" class="pill" type="button">Glint Eyes</button>
+    </div>
+  </div>
+
+  <script>
+    const ACTS = ['idle', 'thinking', 'coding', 'reading', 'searching', 'running', 'swarm', 'done'];
+    const DEFAULT_PROMPTS = {
+      idle: 'Ask anything, @ to mention, / for workflows',
+      thinking: 'Planning the next step in zero-G...',
+      coding: 'Editing files and swapping red diffs to green...',
+      reading: 'Scanning source files in the workspace...',
+      searching: 'Searching codebase & docs...',
+      running: 'Executing terminal command...',
+      swarm: 'Coordinating subagent squad in parallel...',
+      done: 'All done! Ask anything else...'
+    };
+
+    const state = {
+      act: 'idle',
+      detail: 'chilling on the message box',
+      subagentCount: 3,
+      hat: 'none',
+      glintEyes: false,
+      compact: false,
+      seq: 0
+    };
+
+    // Interactive physics & toys state
+    const phys = {
+      x: 140,
+      y: 0, // offset from groundY (negative = up)
+      vx: 0,
+      vy: 0,
+      angle: 0,
+      vAngle: 0,
+      zeroG: false,
+      dragging: false,
+      dragOffsetX: 0,
+      dragOffsetY: 0,
+      lastPointerX: 0,
+      lastPointerY: 0,
+      lastClickTime: 0,
+      pointerX: -999,
+      pointerY: -999,
+      petRubs: 0,
+      happyUntil: 0,
+      petsCount: 0,
+      starsFed: 0
+    };
+
+    const particles = []; // { x, y, vx, vy, col, life, kind }
+    const stars = [];     // edible golden stars { x, y, vx, vy }
+    const rockets = [];   // pixel rockets { x, y, vy }
+    const ANIM_SPEED = 0.65; // Relaxed, cozy 65% animation speed
+    const t0 = performance.now();
+
+    const canvas = document.getElementById('stage');
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+
+    // -------------------------------------------------------------
+    // 1C · Pure + Zero-G Stars Antigravity Pixel Logo Engine
+    // -------------------------------------------------------------
+    const LOGO = [
+      '.......####.......',
+      '......######......',
+      '.....########.....',
+      '.....########.....',
+      '....##########....',
+      '....##########....',
+      '...############...',
+      '...############...',
+      '...############...',
+      '..##############..',
+      '..#####....#####..',
+      '..####......####..',
+      '.#####......#####.',
+      '.####........####.',
+      '.###..........###.',
+      '####..........####',
+      '###............###',
+      '##..............##'
+    ];
+
+    const MINI_LOGO = [
+      '...####...',
+      '..######..',
+      '.########.',
+      '.########.',
+      '##########',
+      '###....###',
+      '##......##',
+      '#........#'
+    ];
+
+    function sampleLogoColor(nx, ny) {
+      const anchors = [
+        { x: 0.42, y: 0.08, r: 248, g: 196, b: 36,  w: 2.2 },
+        { x: 0.60, y: 0.14, r: 245, g: 94,  b: 72,  w: 2.4 },
+        { x: 0.28, y: 0.40, r: 78,  g: 204, b: 122, w: 1.9 },
+        { x: 0.72, y: 0.42, r: 175, g: 132, b: 235, w: 1.3 },
+        { x: 0.50, y: 0.52, r: 66,  g: 140, b: 248, w: 2.3 },
+        { x: 0.14, y: 0.88, r: 84,  g: 172, b: 252, w: 2.2 },
+        { x: 0.86, y: 0.88, r: 70,  g: 138, b: 250, w: 2.2 }
+      ];
+      let sr = 0, sg = 0, sb = 0, sw = 0;
+      for (const a of anchors) {
+        const dx = nx - a.x;
+        const dy = ny - a.y;
+        const d2 = dx * dx + dy * dy + 0.032;
+        const k = a.w / (d2 * d2);
+        sr += a.r * k;
+        sg += a.g * k;
+        sb += a.b * k;
+        sw += k;
+      }
+      return `rgb(${Math.round(sr / sw)},${Math.round(sg / sw)},${Math.round(sb / sw)})`;
+    }
+
+    const LOGO_COLORS = LOGO.map((row, r) =>
+      row.split('').map((ch, c) =>
+        ch === '#' ? sampleLogoColor(c / (row.length - 1), r / (LOGO.length - 1)) : null
+      )
+    );
+    const MINI_COLORS = MINI_LOGO.map((row, r) =>
+      row.split('').map((ch, c) =>
+        ch === '#' ? sampleLogoColor(c / (row.length - 1), r / (MINI_LOGO.length - 1)) : null
+      )
+    );
+
+    function rectP(x0, y0, gx, gy, gw, gh, s, col) {
+      ctx.fillStyle = col;
+      ctx.fillRect(Math.round(x0 + gx * s), Math.round(y0 + gy * s), Math.round(gw * s), Math.round(gh * s));
+    }
+
+    function spawnBurst(x, y, kind = 'spark', count = 8) {
+      const cols = kind === 'heart'
+        ? ['#F472B6', '#FB7185', '#FDA4AF']
+        : ['#FACC15', '#F95D4B', '#4ADE80', '#60A5FA'];
+      for (let i = 0; i < count; i++) {
+        const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const spd = kind === 'heart' ? (0.8 + Math.random() * 1.4) : (1.5 + Math.random() * 2.8);
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - (kind === 'heart' ? 1.8 : 1.5),
+          col: cols[i % cols.length],
+          life: 1.0,
+          kind
+        });
+      }
+    }
+
+    function drawHeart(x, y, col) {
+      ctx.fillStyle = col;
+      ctx.fillRect(Math.round(x - 3), Math.round(y - 2), 2, 2);
+      ctx.fillRect(Math.round(x + 1), Math.round(y - 2), 2, 2);
+      ctx.fillRect(Math.round(x - 3), Math.round(y), 6, 2);
+      ctx.fillRect(Math.round(x - 1), Math.round(y + 2), 2, 2);
+    }
+
+    function drawHat(x0, y0, s, hat, t) {
+      if (hat === 'wizard') {
+        rectP(x0, y0, 4, -1, 10, 1, s, '#4F46E5');
+        rectP(x0, y0, 6, -3, 6, 2, s, '#6366F1');
+        rectP(x0, y0, 7, -5, 4, 2, s, '#4F46E5');
+        rectP(x0, y0, 9, -6, 2, 1, s, '#818CF8');
+        rectP(x0, y0, 6, -2, 6, 1, s, '#FACC15');
+      } else if (hat === 'pirate') {
+        rectP(x0, y0, 3, -1, 12, 1, s, '#1E293B');
+        rectP(x0, y0, 4, -3, 10, 2, s, '#0F172A');
+        rectP(x0, y0, 6, -4, 6, 1, s, '#1E293B');
+        rectP(x0, y0, 8, -3, 2, 1, s, '#F8FAFC');
+        rectP(x0, y0, 7, -2, 4, 1, s, '#EF4444');
+      } else if (hat === 'crown') {
+        rectP(x0, y0, 5, -2, 8, 2, s, '#FACC15');
+        rectP(x0, y0, 5, -4, 2, 2, s, '#FDE047');
+        rectP(x0, y0, 8, -4, 2, 2, s, '#FDE047');
+        rectP(x0, y0, 11, -4, 2, 2, s, '#FDE047');
+        rectP(x0, y0, 8, -2, 2, 1, s, '#EF4444');
+      } else if (hat === 'headphones') {
+        rectP(x0, y0, 5, -1, 8, 1, s, '#334155');
+        rectP(x0, y0, 4, 0, 1, 5, s, '#475569');
+        rectP(x0, y0, 13, 0, 1, 5, s, '#475569');
+        rectP(x0, y0, 2, 4, 2, 4, s, '#38BDF8');
+        rectP(x0, y0, 14, 4, 2, 4, s, '#38BDF8');
+      } else if (hat === 'halo') {
+        const hy = -3 + Math.round(Math.sin(t * 3.5) * 0.6);
+        rectP(x0, y0, 5, hy, 8, 1, s, '#DBEAFE');
+        rectP(x0, y0, 4, hy + 1, 2, 1, s, '#93C5FD');
+        rectP(x0, y0, 12, hy + 1, 2, 1, s, '#93C5FD');
+        rectP(x0, y0, 6, hy + 1, 6, 1, s, '#FFFFFF');
+      }
+    }
+
+    function drawMainMascot(cx, groundY, s, t, now) {
+      let floatPx = 0;
+      if (!phys.dragging && !phys.zeroG) {
+        if (state.act === 'idle') {
+          const microHop = (t % 6.2) > 5.85 ? -Math.round(Math.sin(((t % 6.2) - 5.85) / 0.35 * Math.PI) * 2) : 0;
+          floatPx = Math.round(Math.sin(t * 2.6) * 1.0) + microHop;
+        } else if (state.act === 'thinking') {
+          floatPx = -3 + Math.round(Math.sin(t * 4.2) * 1.3);
+        } else if (state.act === 'coding' || state.act === 'running') {
+          floatPx = Math.floor(t * 10) % 2 === 0 ? 0 : -1;
+        } else if (state.act === 'reading' || state.act === 'searching') {
+          floatPx = Math.round(Math.sin(t * 2.8) * 1.0);
+        } else if (state.act === 'swarm') {
+          floatPx = Math.round(Math.sin(t * 3.2) * 1.0);
+        } else if (state.act === 'done') {
+          floatPx = -Math.round(Math.abs(Math.sin(t * 6.5)) * 4);
+        }
+      }
+
+      const drawCx = Math.round(cx);
+      const drawCy = Math.round(groundY - 9 * s + floatPx * s + phys.y);
+      const x0 = Math.round(drawCx - 9 * s);
+      const y0 = Math.round(drawCy - 9 * s);
+      const isHappy = state.act === 'done' || now < phys.happyUntil;
+      const legLift = isHappy ? (Math.floor(t * 10) % 2 === 0 ? 1 : -1) : 0;
+
+      ctx.save();
+      if (Math.abs(phys.angle) > 0.01) {
+        ctx.translate(drawCx, drawCy);
+        ctx.rotate(phys.angle);
+        ctx.translate(-drawCx, -drawCy);
+      }
+
+      if (state.hat === 'orbit') {
+        [[-2, 10], [-3, 11], [-3, 12], [-2, 12]].forEach(([gx, gy]) => rectP(x0, y0, gx, gy, 1, 1, s, '#60A5FA'));
+        [[18, 6], [19, 6], [20, 7], [20, 8], [19, 9]].forEach(([gx, gy]) => rectP(x0, y0, gx, gy, 1, 1, s, '#93C5FD'));
+      }
+
+      // 1C Pixel Logo Body
+      for (let r = 0; r < LOGO_COLORS.length; r++) {
+        for (let c = 0; c < LOGO_COLORS[r].length; c++) {
+          const col = LOGO_COLORS[r][c];
+          if (!col) continue;
+          let dy = 0;
+          if (legLift && r >= LOGO_COLORS.length - 4) {
+            dy = (c < 9 ? -legLift : legLift) > 0 ? -1 : 0;
+          }
+          rectP(x0, y0, c, r + dy, 1, 1, s, col);
+        }
+      }
+
+      // Cursor-tracking vertical pixel eyes!
+      const eyeCol = '#0E1220';
+      const blink = (t % 3.6) > 3.45 && !isHappy;
+      let dx = 0, dyEye = 0;
+      if (phys.pointerX > -500) {
+        dx = Math.max(-1.1, Math.min(1.1, (phys.pointerX - drawCx) / 70));
+        dyEye = Math.max(-0.7, Math.min(0.7, (phys.pointerY - drawCy) / 70));
+      } else if (state.act === 'coding' || state.act === 'running') {
+        dx = 0.7;
+      } else if (state.act === 'reading' || state.act === 'searching') {
+        dx = Math.sin(t * 3.8) * 0.9;
+      }
+
+      const lx = 6, rx = 10.6, ey = 5;
+      if (isHappy) {
+        [lx, rx].forEach(ex => {
+          rectP(x0, y0, ex, ey + 1, 1, 1, s, eyeCol);
+          rectP(x0, y0, ex + 1, ey, 1, 1, s, eyeCol);
+          rectP(x0, y0, ex + 2, ey + 1, 1, 1, s, eyeCol);
+        });
+      } else if (blink) {
+        rectP(x0, y0, lx + dx, ey + 1 + dyEye, 2, 1, s, eyeCol);
+        rectP(x0, y0, rx + dx, ey + 1 + dyEye, 2, 1, s, eyeCol);
+      } else if (state.glintEyes) {
+        [lx + dx, rx + dx].forEach(ex => {
+          rectP(x0, y0, ex, ey + dyEye, 2, 3, s, eyeCol);
+          rectP(x0, y0, ex, ey + dyEye, 1, 1, s, '#FFFFFF');
+        });
+      } else {
+        ctx.fillStyle = eyeCol;
+        ctx.fillRect(Math.round(x0 + (lx + dx) * s), Math.round(y0 + (ey + dyEye) * s), Math.round(s * 1.45), Math.round(s * 2.8));
+        ctx.fillRect(Math.round(x0 + (rx + dx) * s), Math.round(y0 + (ey + dyEye) * s), Math.round(s * 1.45), Math.round(s * 2.8));
+      }
+
+      if (state.hat === 'orbit') {
+        const front = [
+          [-2, 12, 3, 1, '#93C5FD'], [0, 12, 4, 1, '#DBEAFE'],
+          [3, 11, 4, 1, '#FFFFFF'], [6, 11, 4, 1, '#FFFFFF'],
+          [9, 10, 4, 1, '#FFFFFF'], [12, 10, 4, 1, '#DBEAFE'],
+          [15, 9, 4, 1, '#93C5FD']
+        ];
+        front.forEach(([gx, gy, gw, gh, col]) => rectP(x0, y0, gx, gy, gw, gh, s, col));
+      } else if (state.hat !== 'none') {
+        drawHat(x0, y0, s, state.hat, t);
+      }
+
+      // Signature 1C Zero-G Pixel Stars & '+' sparkle
+      const tw1 = (Math.sin(t * 3.4) + 1) / 2;
+      const tw2 = (Math.sin(t * 3.4 + 2.1) + 1) / 2;
+      ctx.globalAlpha = 0.55 + tw1 * 0.45;
+      rectP(x0, y0, 1, 2, 1, 1, s, '#FACC15');
+      ctx.globalAlpha = 0.55 + tw2 * 0.45;
+      rectP(x0, y0, 16, 1, 1, 1, s, '#F95D4B');
+      rectP(x0, y0, -2, 8, 1, 1, s, '#4ADE80');
+      ctx.globalAlpha = 0.65 + tw1 * 0.35;
+      rectP(x0, y0, 18, 10, 1, 3, s, '#60A5FA');
+      rectP(x0, y0, 17, 11, 3, 1, s, '#60A5FA');
+      ctx.globalAlpha = 1;
+
+      ctx.restore();
+
+      // State props (drawn upright next to Busy Agy)
+      if (!phys.dragging && Math.abs(phys.y) < 18) {
+        if (state.act === 'thinking') {
+          const cols = ['#FACC15', '#F95D4B', '#4ADE80', '#60A5FA'];
+          for (let i = 0; i < 4; i++) {
+            const ang = t * 3.6 + (i * Math.PI) / 2;
+            ctx.fillStyle = cols[i];
+            ctx.fillRect(Math.round(drawCx + Math.cos(ang) * 38), Math.round(y0 + 26 + Math.sin(ang) * 8), s, s);
+          }
+        } else if (state.act === 'coding') {
+          const lx = x0 + 20 * s;
+          const ly = groundY - 6 * s;
+          rectP(lx, ly, 0, 4, 8, 2, s, '#94A3B8');
+          rectP(lx, ly, 4, 0, 5, 5, s, '#CBD5E1');
+          rectP(lx, ly, 5, 1, 3, 3, s, '#0F172A');
+          const flip = Math.floor(t * 7) % 2 === 0;
+          rectP(lx, ly, 5, 1, 2, 1, s, flip ? '#EF4444' : '#34D399');
+          rectP(lx, ly, 5, 3, 3, 1, s, '#34D399');
+          for (let i = 0; i < 3; i++) {
+            const prog = (t * 1.4 + i * 0.33) % 1;
+            ctx.globalAlpha = 1 - prog;
+            rectP(lx, ly, 4 + Math.round(Math.sin(prog * 5 + i) * 2), -Math.round(prog * 9), 2, 1, s, prog < 0.45 ? '#F87171' : '#4ADE80');
+          }
+          ctx.globalAlpha = 1;
+        } else if (state.act === 'reading') {
+          const dx = x0 - 8 * s;
+          const dy = y0 + 5 * s + Math.round(Math.sin(t * 3) * 2);
+          rectP(dx, dy, 0, 0, 6, 8, s, '#E2E8F0');
+          rectP(dx, dy, 1, 1, 4, 1, s, '#64748B');
+          rectP(dx, dy, 1, 3, 3, 1, s, '#64748B');
+          rectP(dx, dy, 1, 5, 4, 1, s, '#64748B');
+          rectP(dx, dy, 1, Math.floor((t * 4.5) % 6) + 1, 4, 1, s, '#4A90FA');
+        } else if (state.act === 'searching') {
+          const mx = x0 + 19 * s + Math.round(Math.sin(t * 3.5) * 6);
+          const my = y0 + 6 * s + Math.round(Math.cos(t * 3.5) * 4);
+          rectP(mx, my, 1, 0, 3, 1, s, '#93C5FD');
+          rectP(mx, my, 1, 4, 3, 1, s, '#93C5FD');
+          rectP(mx, my, 0, 1, 1, 3, s, '#93C5FD');
+          rectP(mx, my, 4, 1, 1, 3, s, '#93C5FD');
+          rectP(mx, my, 1, 1, 3, 3, s, 'rgba(96, 165, 250, 0.35)');
+          rectP(mx, my, 4, 4, 1, 1, s, '#CBD5E1');
+          rectP(mx, my, 5, 5, 1, 1, s, '#CBD5E1');
+        } else if (state.act === 'running') {
+          const tx = x0 + 20 * s;
+          const ty = groundY - 8 * s;
+          rectP(tx, ty, 0, 0, 10, 8, s, '#0F172A');
+          rectP(tx, ty, 0, 0, 10, 1, s, '#334155');
+          rectP(tx, ty, 1, 2, 1, 1, s, '#4ADE80');
+          rectP(tx, ty, 2, 3, 1, 1, s, '#4ADE80');
+          rectP(tx, ty, 1, 4, 1, 1, s, '#4ADE80');
+          if (Math.floor(t * 6) % 2 === 0) rectP(tx, ty, 4, 4, 2, 1, s, '#4ADE80');
+          rectP(tx, ty, 1, 6, 4 + (Math.floor(t * 5) % 4), 1, s, '#38BDF8');
+        } else if (state.act === 'done') {
+          const cols = ['#FACC15', '#F95D4B', '#4ADE80', '#60A5FA'];
+          for (let i = 0; i < 6; i++) {
+            const p = (t * 1.4 + i * 0.17) % 1;
+            const ang = -Math.PI * 0.85 + (i / 5) * Math.PI * 0.7;
+            ctx.globalAlpha = 1 - p;
+            ctx.fillStyle = cols[i % cols.length];
+            ctx.fillRect(Math.round(drawCx + Math.cos(ang) * (18 + p * 34)), Math.round(y0 + 16 + Math.sin(ang) * (14 + p * 26) + p * p * 12), s, s);
+          }
+          ctx.globalAlpha = 1;
+        }
+      }
+    }
+
+    function drawMiniSubagent(cx, groundY, s, t, capCol, phase) {
+      const bob = Math.floor(t * 6 + phase) % 2 === 0 ? 0 : -1;
+      const x0 = Math.round(cx - 5 * s);
+      const y0 = Math.round(groundY - 8 * s + bob * s);
+
+      for (let r = 0; r < MINI_COLORS.length; r++) {
+        for (let c = 0; c < MINI_COLORS[r].length; c++) {
+          const col = MINI_COLORS[r][c];
+          if (col) rectP(x0, y0, c, r, 1, 1, s, col);
+        }
+      }
+      rectP(x0, y0, 3, -1, 4, 1, s, capCol);
+      rectP(x0, y0, 2, 0, 6, 1, s, capCol);
+      rectP(x0, y0, 3, 2, 1, 2, s, '#0E1220');
+      rectP(x0, y0, 6, 2, 1, 2, s, '#0E1220');
+      rectP(x0, y0, 10, 6, 4, 2, s, '#94A3B8');
+      rectP(x0, y0, 12, 4, 3, 3, s, '#CBD5E1');
+      rectP(x0, y0, 13, 5, 1, 1, s, '#38BDF8');
+    }
+
+    function drawPaperAirplane(x1, x2, y, t, s) {
+      const prog = (t * 0.55) % 1;
+      const px = x1 + (x2 - x1) * prog;
+      const py = y - Math.sin(prog * Math.PI) * 24;
+      rectP(px, py, 0, 1, 4, 1, s, '#F8FAFC');
+      rectP(px, py, 1, 0, 2, 1, s, '#E2E8F0');
+      rectP(px, py, 1, 2, 1, 1, s, '#94A3B8');
+    }
+
+    function stepPhysics(groundY, now) {
+      if (!phys.dragging) {
+        if (phys.zeroG) {
+          phys.x += phys.vx;
+          phys.y += phys.vy;
+          phys.vx *= 0.992;
+          phys.vy *= 0.992;
+          if (Math.abs(phys.vx) < 0.18) phys.vx += (Math.random() - 0.5) * 0.12;
+          if (Math.abs(phys.vy) < 0.15) phys.vy += (Math.random() - 0.5) * 0.1;
+          phys.angle += phys.vAngle;
+          phys.vAngle *= 0.985;
+          if (phys.y > -6) { phys.y = -6; phys.vy = -Math.abs(phys.vy) * 0.85; }
+          if (phys.y < -52) { phys.y = -52; phys.vy = Math.abs(phys.vy) * 0.85; }
+        } else {
+          // Gravity + soft bounce on the message box
+          phys.x += phys.vx;
+          phys.y += phys.vy;
+          phys.vx *= 0.94;
+          if (phys.y < 0 || phys.vy < 0) {
+            phys.vy += 0.65;
+          }
+          if (phys.y >= 0) {
+            phys.y = 0;
+            if (Math.abs(phys.vy) > 2.2) {
+              phys.vy = -phys.vy * 0.35;
+            } else {
+              phys.vy = 0;
+            }
+          }
+          phys.angle += phys.vAngle;
+          phys.vAngle *= 0.92;
+          if (Math.abs(phys.vAngle) < 0.02) {
+            phys.angle *= 0.82;
+            if (Math.abs(phys.angle) < 0.02) phys.angle = 0;
+          }
+        }
+
+        // Keep inside stage edges
+        if (phys.x < 46) { phys.x = 46; phys.vx = Math.abs(phys.vx) * 0.7; }
+        if (phys.x > canvas.width - 54) { phys.x = canvas.width - 54; phys.vx = -Math.abs(phys.vx) * 0.7; }
+      }
+
+      // Continuous playful idle patrol & trick loop (relaxed 65% pace)!
+      if (!phys.dragging && !phys.zeroG && state.act === 'idle' && stars.length === 0) {
+        const cycle = ((now / 1000) * ANIM_SPEED) % 9.5;
+        if (cycle < 3.2) {
+          // Gentle bouncy patrol right
+          phys.vx += 0.08;
+          if (phys.y === 0 && Math.floor(cycle * 3.5) % 2 === 0 && Math.abs(phys.vy) < 0.1) {
+            phys.vy = -2.1;
+          }
+        } else if (cycle < 4.5) {
+          // Joyful 360 zero-G backflip once per cycle
+          if (phys.y === 0 && Math.abs(phys.vAngle) < 0.01 && cycle > 3.3 && cycle < 3.6) {
+            phys.vy = -8.2;
+            phys.vAngle = 0.25;
+            phys.happyUntil = now + 1500;
+            spawnBurst(phys.x, groundY - 40, 'spark', 8);
+          }
+        } else if (cycle < 7.7) {
+          // Gentle bouncy patrol left
+          phys.vx -= 0.08;
+          if (phys.y === 0 && Math.floor(cycle * 3.5) % 2 === 0 && Math.abs(phys.vy) < 0.1) {
+            phys.vy = -2.1;
+          }
+        } else if (cycle > 8.3 && cycle < 8.6 && phys.y === 0) {
+          // Little celebratory hop before looping
+          phys.vy = -5.0;
+        }
+        phys.vx = Math.max(-1.35, Math.min(1.35, phys.vx));
+      }
+
+      // Edible stars: Busy Agy hops toward them and catches them!
+      for (let i = stars.length - 1; i >= 0; i--) {
+        const st = stars[i];
+        st.x += st.vx;
+        st.y += st.vy;
+        st.vy += 0.25;
+        if (st.y > groundY - 8) { st.y = groundY - 8; st.vy = -st.vy * 0.55; st.vx *= 0.85; }
+        // Gently pull Busy Agy toward the star!
+        if (!phys.dragging) {
+          const dx = st.x - phys.x;
+          phys.vx += Math.sign(dx) * 0.25;
+          if (Math.abs(dx) < 38 && phys.y === 0 && st.y < groundY - 22) {
+            phys.vy = -7.5;
+          }
+        }
+        const agyY = groundY - 36 + phys.y;
+        if (Math.hypot(st.x - phys.x, st.y - agyY) < 34) {
+          stars.splice(i, 1);
+          phys.starsFed += 1;
+          phys.happyUntil = now + 1800;
+          spawnBurst(st.x, st.y, 'spark', 10);
+          updateBadge();
+        }
+      }
+
+      // Pixel rockets
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.y += r.vy;
+        r.vy -= 0.18;
+        particles.push({
+          x: r.x + (Math.random() - 0.5) * 4,
+          y: r.y + 14,
+          vx: (Math.random() - 0.5) * 0.8,
+          vy: 1.5,
+          col: Math.random() > 0.5 ? '#FACC15' : '#F95D4B',
+          life: 0.7,
+          kind: 'spark'
+        });
+        if (r.y < -20) rockets.splice(i, 1);
+      }
+
+      // Particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.kind === 'heart' ? -0.02 : 0.08;
+        p.life -= 0.028;
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+    }
+
+    function render(now) {
+      const t = ((now - t0) / 1000) * ANIM_SPEED;
+      const groundY = canvas.height - 6;
+
+      stepPhysics(groundY, now);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Draw swarm minis behind main mascot
+      if (state.act === 'swarm') {
+        const count = Math.max(1, Math.min(5, state.subagentCount || 3));
+        const slots = [
+          { x: 96,  cap: '#4ADE80', ph: 0 },
+          { x: 392, cap: '#FACC15', ph: 1.4 },
+          { x: 42,  cap: '#F95D4B', ph: 2.3 },
+          { x: 446, cap: '#C084FC', ph: 0.7 },
+          { x: 158, cap: '#38BDF8', ph: 1.9 }
+        ];
+        for (let i = 0; i < count; i++) {
+          drawMiniSubagent(slots[i].x, groundY, 3, t, slots[i].cap, slots[i].ph);
+        }
+        drawPaperAirplane(106, 382, groundY - 38, t, 3);
+      }
+
+      drawMainMascot(phys.x, groundY, 4, t, now);
+
+      // Draw edible stars
+      for (const st of stars) {
+        ctx.fillStyle = '#FACC15';
+        ctx.fillRect(Math.round(st.x - 1), Math.round(st.y - 5), 3, 11);
+        ctx.fillRect(Math.round(st.x - 5), Math.round(st.y - 1), 11, 3);
+        ctx.fillStyle = '#FEF08A';
+        ctx.fillRect(Math.round(st.x - 1), Math.round(st.y - 1), 3, 3);
+      }
+
+      // Draw pixel rockets
+      for (const r of rockets) {
+        const rx = Math.round(r.x), ry = Math.round(r.y);
+        ctx.fillStyle = '#F8FAFC';
+        ctx.fillRect(rx - 4, ry, 8, 12);
+        ctx.fillStyle = '#F95D4B';
+        ctx.fillRect(rx - 2, ry - 4, 4, 4);
+        ctx.fillRect(rx - 6, ry + 8, 2, 4);
+        ctx.fillRect(rx + 4, ry + 8, 2, 4);
+        ctx.fillStyle = '#38BDF8';
+        ctx.fillRect(rx - 2, ry + 3, 4, 4);
+      }
+
+      // Draw particles
+      for (const p of particles) {
+        ctx.globalAlpha = Math.max(0, p.life);
+        if (p.kind === 'heart') {
+          drawHeart(p.x, p.y, p.col);
+        } else {
+          ctx.fillStyle = p.col;
+          ctx.fillRect(Math.round(p.x), Math.round(p.y), 4, 4);
+        }
+      }
+      ctx.globalAlpha = 1;
+
+      requestAnimationFrame(render);
+    }
+
+    // -------------------------------------------------------------
+    // Pointer Interaction: Click, Double-Click Flip, Drag/Toss, Pet!
+    // -------------------------------------------------------------
+    function canvasPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: ((e.clientX - rect.left) / rect.width) * canvas.width,
+        y: ((e.clientY - rect.top) / rect.height) * canvas.height
+      };
+    }
+
+    function isOverMascot(px, py) {
+      const groundY = canvas.height - 6;
+      const cy = groundY - 36 + phys.y;
+      return Math.hypot(px - phys.x, py - cy) < 44;
+    }
+
+    function updateBadge() {
+      const parts = [];
+      if (phys.petsCount > 0) parts.push(`♥ ${phys.petsCount}`);
+      if (phys.starsFed > 0) parts.push(`★ ${phys.starsFed}`);
+      document.getElementById('pet-badge').textContent = parts.length ? parts.join(' · ') : 'drag · click · pet';
+    }
+
+    canvas.addEventListener('pointerdown', e => {
+      const { x, y } = canvasPos(e);
+      if (!isOverMascot(x, y)) {
+        // Click empty sky to toss a star there!
+        stars.push({ x, y: Math.min(y, 26), vx: (phys.x - x) * 0.015, vy: 0.5 });
+        return;
+      }
+      const now = performance.now();
+      if (now - phys.lastClickTime < 300) {
+        // Double-click -> 360 backflip + confetti!
+        phys.vy = -10.5;
+        phys.vAngle = 0.38;
+        phys.happyUntil = now + 1500;
+        spawnBurst(phys.x, canvas.height - 42 + phys.y, 'spark', 12);
+        phys.lastClickTime = 0;
+        return;
+      }
+      phys.lastClickTime = now;
+      phys.dragging = true;
+      canvas.classList.add('dragging');
+      canvas.setPointerCapture(e.pointerId);
+      const groundY = canvas.height - 6;
+      phys.dragOffsetX = phys.x - x;
+      phys.dragOffsetY = (groundY - 36 + phys.y) - y;
+      phys.lastPointerX = x;
+      phys.lastPointerY = y;
+      phys.vx = 0;
+      phys.vy = 0;
+    });
+
+    canvas.addEventListener('pointermove', e => {
+      const { x, y } = canvasPos(e);
+      phys.pointerX = x;
+      phys.pointerY = y;
+
+      if (phys.dragging) {
+        const groundY = canvas.height - 6;
+        phys.vx = (x - phys.lastPointerX) * 0.65;
+        phys.vy = (y - phys.lastPointerY) * 0.65;
+        phys.x = Math.max(46, Math.min(canvas.width - 54, x + phys.dragOffsetX));
+        phys.y = Math.min(0, Math.max(-72, (y + phys.dragOffsetY) - (groundY - 36)));
+        phys.lastPointerX = x;
+        phys.lastPointerY = y;
+      } else if (isOverMascot(x, y)) {
+        // Gentle head-rub petting detection!
+        const move = Math.hypot(x - phys.lastPointerX, y - phys.lastPointerY);
+        if (move > 4) {
+          phys.petRubs += 1;
+          if (phys.petRubs >= 10) {
+            phys.petRubs = 0;
+            phys.petsCount += 1;
+            phys.happyUntil = performance.now() + 1400;
+            spawnBurst(phys.x, canvas.height - 66 + phys.y, 'heart', 4);
+            updateBadge();
+          }
+        }
+        phys.lastPointerX = x;
+        phys.lastPointerY = y;
+      }
+    });
+
+    canvas.addEventListener('pointerup', e => {
+      if (!phys.dragging) return;
+      phys.dragging = false;
+      canvas.classList.remove('dragging');
+      if (Math.hypot(phys.vx, phys.vy) < 1.2 && phys.y === 0) {
+        // Simple tap -> cheerful hop!
+        phys.vy = -8.5;
+      }
+    });
+
+    canvas.addEventListener('pointerleave', () => {
+      phys.pointerX = -999;
+      phys.pointerY = -999;
+    });
+
+    // -------------------------------------------------------------
+    // UI Sync & Toys
+    // -------------------------------------------------------------
+    function syncUI() {
+      document.getElementById('root').classList.toggle('compact', Boolean(state.compact));
+      document.getElementById('prompt-line').textContent = DEFAULT_PROMPTS[state.act] || DEFAULT_PROMPTS.idle;
+      document.getElementById('status-mono').textContent = state.detail || state.act;
+
+      document.querySelectorAll('#act-pills .pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.act === state.act);
+      });
+      document.querySelectorAll('#hat-pills .pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.hat === state.hat);
+      });
+      document.getElementById('glint-btn').classList.toggle('active', Boolean(state.glintEyes));
+      document.getElementById('zerog-btn').classList.toggle('active', Boolean(phys.zeroG));
+    }
+
+    function applyServerState(data) {
+      if (!data || typeof data !== 'object') return;
+      if (data.act && ACTS.includes(data.act)) state.act = data.act;
+      if (typeof data.detail === 'string') state.detail = data.detail;
+      if (typeof data.subagentCount === 'number') state.subagentCount = data.subagentCount;
+      if (typeof data.hat === 'string') state.hat = data.hat;
+      if (typeof data.glintEyes === 'boolean') state.glintEyes = data.glintEyes;
+      if (typeof data.compact === 'boolean') state.compact = data.compact;
+      if (typeof data.seq === 'number') state.seq = data.seq;
+      if (state.act === 'swarm' && Math.abs(phys.x - 250) > 40 && !phys.dragging) {
+        phys.x = 250;
+      }
+      syncUI();
+    }
+
+    document.getElementById('act-pills').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-act]');
+      if (!btn) return;
+      state.act = btn.dataset.act;
+      state.detail = btn.dataset.act === 'swarm' ? `${state.subagentCount} mini subagents active` : btn.dataset.act;
+      if (state.act === 'swarm') phys.x = 250;
+      syncUI();
+      mcpCallTool('trigger_action', { act: state.act, detail: state.detail, subagentCount: state.subagentCount });
+    });
+
+    document.getElementById('hat-pills').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-hat]');
+      if (!btn) return;
+      state.hat = btn.dataset.hat;
+      syncUI();
+      mcpCallTool('set_costume', { hat: state.hat, glintEyes: state.glintEyes });
+    });
+
+    document.getElementById('glint-btn').addEventListener('click', () => {
+      state.glintEyes = !state.glintEyes;
+      syncUI();
+      mcpCallTool('set_costume', { hat: state.hat, glintEyes: state.glintEyes });
+    });
+
+    document.getElementById('star-btn').addEventListener('click', () => {
+      const sx = 80 + Math.random() * (canvas.width - 160);
+      stars.push({ x: sx, y: 14, vx: (phys.x - sx) * 0.012, vy: 0.6 });
+    });
+
+    document.getElementById('rocket-btn').addEventListener('click', () => {
+      rockets.push({ x: Math.min(canvas.width - 40, phys.x + 68), y: canvas.height - 20, vy: -2.2 });
+      phys.happyUntil = performance.now() + 1200;
+    });
+
+    document.getElementById('flip-btn').addEventListener('click', () => {
+      phys.vy = -10.5;
+      phys.vAngle = 0.38;
+      phys.happyUntil = performance.now() + 1500;
+      spawnBurst(phys.x, canvas.height - 42 + phys.y, 'spark', 12);
+    });
+
+    document.getElementById('zerog-btn').addEventListener('click', () => {
+      phys.zeroG = !phys.zeroG;
+      if (phys.zeroG) {
+        phys.vy = -1.8;
+        phys.vx = (Math.random() - 0.5) * 2.2;
+        phys.vAngle = (Math.random() - 0.5) * 0.04;
+      }
+      syncUI();
+    });
+
+    document.getElementById('sub-plus').addEventListener('click', () => {
+      state.act = 'swarm';
+      state.subagentCount = Math.min(5, (state.subagentCount || 2) + 1);
+      state.detail = `${state.subagentCount} mini subagents active`;
+      phys.x = 250;
+      syncUI();
+      mcpCallTool('trigger_action', { act: 'swarm', detail: state.detail, subagentCount: state.subagentCount });
+    });
+
+    document.getElementById('sub-minus').addEventListener('click', () => {
+      state.subagentCount = Math.max(1, (state.subagentCount || 2) - 1);
+      state.act = 'swarm';
+      state.detail = `${state.subagentCount} mini subagents active`;
+      syncUI();
+      mcpCallTool('trigger_action', { act: 'swarm', detail: state.detail, subagentCount: state.subagentCount });
+    });
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+      state.act = ACTS[(ACTS.indexOf(state.act) + 1) % ACTS.length];
+      state.detail = state.act;
+      syncUI();
+      mcpCallTool('trigger_action', { act: state.act, detail: state.detail });
+    });
+
+    // -------------------------------------------------------------
+    // Lightweight Zero-Dependency MCP Apps Bridge (SEP-1865)
+    // -------------------------------------------------------------
+    const isEmbedded = window.parent && window.parent !== window;
+    let rpcId = 1;
+    const pendingRpc = new Map();
+    let mcpConnected = false;
+
+    function postRpc(msg) {
+      if (!isEmbedded) return;
+      window.parent.postMessage(msg, '*');
+    }
+
+    function sendRequest(method, params) {
+      if (!isEmbedded) return Promise.resolve(null);
+      const id = rpcId++;
+      return new Promise(resolve => {
+        pendingRpc.set(id, resolve);
+        postRpc({ jsonrpc: '2.0', id, method, params });
+        setTimeout(() => {
+          if (pendingRpc.has(id)) {
+            pendingRpc.delete(id);
+            resolve(null);
+          }
+        }, 4000);
+      });
+    }
+
+    function mcpCallTool(name, args) {
+      if (!mcpConnected) return Promise.resolve(null);
+      return sendRequest('tools/call', { name, arguments: args || {} });
+    }
+
+    function applyHostContext(ctxObj) {
+      if (!ctxObj) return;
+      if (ctxObj.theme) document.documentElement.dataset.theme = ctxObj.theme;
+      const vars = ctxObj.styles && ctxObj.styles.variables;
+      if (vars && typeof vars === 'object') {
+        for (const [k, v] of Object.entries(vars)) {
+          if (typeof v === 'string') document.documentElement.style.setProperty(k, v);
+        }
+      }
+    }
+
+    function reportSize() {
+      if (!mcpConnected) return;
+      postRpc({
+        jsonrpc: '2.0',
+        method: 'ui/notifications/size-changed',
+        params: { height: Math.ceil(document.body.scrollHeight) }
+      });
+    }
+
+    window.addEventListener('message', ev => {
+      const msg = ev.data;
+      if (!msg || typeof msg !== 'object' || msg.jsonrpc !== '2.0') return;
+      if (msg.id !== undefined && pendingRpc.has(msg.id)) {
+        const resolve = pendingRpc.get(msg.id);
+        pendingRpc.delete(msg.id);
+        resolve(msg.result || null);
+        return;
+      }
+      if (msg.method === 'ui/notifications/tool-result' && msg.params) {
+        applyServerState(msg.params.structuredContent);
+        reportSize();
+      } else if (msg.method === 'ui/notifications/host-context-changed' && msg.params) {
+        applyHostContext(msg.params);
+      } else if (msg.method === 'ping' && msg.id !== undefined) {
+        postRpc({ jsonrpc: '2.0', id: msg.id, result: {} });
+      }
+    });
+
+    async function initBridge() {
+      if (!isEmbedded) {
+        document.body.classList.add('standalone');
+        return;
+      }
+      const res = await sendRequest('ui/initialize', {
+        protocolVersion: '2025-11-21',
+        appInfo: { name: 'busy-agy', version: '0.2.0' },
+        appCapabilities: {}
+      });
+      if (res) {
+        mcpConnected = true;
+        applyHostContext(res.hostContext);
+        postRpc({ jsonrpc: '2.0', method: 'ui/notifications/initialized', params: {} });
+        reportSize();
+        setInterval(async () => {
+          const r = await mcpCallTool('get_state', {});
+          if (r && r.structuredContent && r.structuredContent.seq !== state.seq) {
+            applyServerState(r.structuredContent);
+          }
+        }, 250);
+      }
+    }
+
+    syncUI();
+    initBridge();
+    requestAnimationFrame(render);
+  </script>
+</body>
+</html>

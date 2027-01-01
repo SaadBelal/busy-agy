@@ -1,0 +1,12 @@
+{
+  "name": "busy-agy",
+  "displayName": "Busy Agy",
+  "version": "0.1.0",
+  "description": "A small pixel-art Antigravity mascot (1C · Pure + Zero-G Stars) perched on the message box that acts out what Antigravity and its subagents are doing in real time.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Perch Busy Agy inline in chat",
+    "Open the Busy Agy side-panel stage and try on hats",
+    "Demo the Busy Agy subagent swarm animation"
+  ]
+}
