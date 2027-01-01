@@ -35,6 +35,10 @@
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(14px); }
     }
+    @keyframes waitSlide {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(11px); }
+    }
     @keyframes sweep {
       0%, 100% { transform: translate(0px, 0px); }
       50% { transform: translate(-8px, -4px); }
@@ -53,6 +57,7 @@
     .rise2 { animation: rise 1.9s linear 0.95s infinite; }
     .scan { animation: scanMove 2.2s ease-in-out infinite; }
     .search-sweep { animation: sweep 2.5s ease-in-out infinite; }
+    .wait-bar { animation: waitSlide 1.8s ease-in-out infinite; }
     .bob-slow { animation: idleFloat 3.8s ease-in-out infinite; }
   </style>
   <g>

@@ -101,12 +101,20 @@ async function main() {
       subagentCount: isSubagent ? Math.max(0, (prev.subagentCount || 1) - 1) : prev.subagentCount,
     });
   } else if (eventName === 'Stop') {
-    writeState({
-      act: 'done',
-      detail: 'task complete!',
-      toolName: '',
-      subagentCount: 0,
-    });
+    if (payload.fullyIdle === false) {
+      writeState({
+        act: 'waiting',
+        detail: 'background task running...',
+        toolName: '',
+      });
+    } else {
+      writeState({
+        act: 'done',
+        detail: 'task complete!',
+        toolName: '',
+        subagentCount: 0,
+      });
+    }
   }
 
   // Always exit 0 with empty JSON so hooks fail open and never block Antigravity.

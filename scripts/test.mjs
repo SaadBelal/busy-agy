@@ -120,6 +120,7 @@ function testSvgGeometryAndAnimations() {
     reading: 'scan',
     searching: 'search-sweep',
     running: '#4ADE80',
+    waiting: 'wait-bar',
     swarm: 'mini-bob1',
     done: 'mascot-done',
   };
@@ -231,8 +232,15 @@ function testHooksAndHoldWindow() {
     assert.equal(st.subagentCount, 4);
   });
 
-  check('Stop resets subagents, triggers done, and writes grounded SVG', () => {
-    const st = runHook('Stop', {});
+  check('Stop with fullyIdle=false switches to waiting (background task running)', () => {
+    const st = runHook('Stop', { fullyIdle: false });
+    assert.equal(st.act, 'waiting');
+    const svg = fs.readFileSync(path.join(TMP_DIR, 'assets', 'chat-mascot.svg'), 'utf8');
+    assert.ok(svg.includes('wait-bar'));
+  });
+
+  check('Stop with fullyIdle=true resets subagents, triggers done, and writes grounded SVG', () => {
+    const st = runHook('Stop', { fullyIdle: true });
     assert.equal(st.act, 'done');
     assert.equal(st.subagentCount, 0);
     const svg = fs.readFileSync(path.join(TMP_DIR, 'assets', 'chat-mascot.svg'), 'utf8');
