@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="640 682 180 144" width="360" height="288" shape-rendering="crispEdges">
+  <style>
+    @keyframes idleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2px); }
+    }
+    @keyframes planeGlide {
+      0% { transform: translate(0px, 0px); opacity: 0; }
+      15% { opacity: 1; }
+      50% { transform: translate(42px, -10px); opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translate(84px, 0px); opacity: 0; }
+    }
+    @keyframes typeTap {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes idleEyesLook {
+      0%, 40%, 100% { transform: translateX(0px); opacity: 1; }
+      45%, 52% { transform: translateX(-2px); opacity: 1; }
+      58%, 65% { transform: translateX(2px); opacity: 1; }
+      88%, 91% { transform: translateX(0px); opacity: 0.15; }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    @keyframes rise {
+      0% { transform: translateY(4px); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translateY(-18px); opacity: 0; }
+    }
+    @keyframes scanMove {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(14px); }
+    }
+    @keyframes sweep {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(-8px, -4px); }
+    }
+    .mascot-idle { animation: idleFloat 3.6s ease-in-out infinite; }
+    .plane-glide { animation: planeGlide 3.4s linear infinite; }
+    .mascot-think { animation: idleFloat 2.6s ease-in-out infinite; }
+    .mascot-type { animation: typeTap 0.48s steps(2, end) infinite; }
+    .mascot-done { animation: idleFloat 1.4s ease-in-out infinite; }
+    .mini-bob1 { animation: typeTap 0.56s steps(2, end) infinite; }
+    .mini-bob2 { animation: typeTap 0.56s steps(2, end) 0.28s infinite; }
+    .eyes-blink { animation: idleEyesLook 6.2s ease-in-out infinite; }
+    .tw1 { animation: twinkle 2.8s ease-in-out infinite; }
+    .tw2 { animation: twinkle 2.8s ease-in-out 1.4s infinite; }
+    .rise1 { animation: rise 1.9s linear infinite; }
+    .rise2 { animation: rise 1.9s linear 0.95s infinite; }
+    .scan { animation: scanMove 2.2s ease-in-out infinite; }
+    .search-sweep { animation: sweep 2.5s ease-in-out infinite; }
+    .bob-slow { animation: idleFloat 3.8s ease-in-out infinite; }
+  </style>
+  <!-- Dark Antigravity IDE backdrop -->
+  <rect x="640" y="682" width="180" height="144" rx="12" fill="#0f1014"/>
+  <!-- State pill label -->
+  <rect x="652" y="692" width="78" height="18" rx="9" fill="#1b1c22" stroke="#2c2f3a" stroke-width="1"/>
+  <text x="691" y="704" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#9aa2b1">CODING</text>
+  <!-- Live animated 1C Busy Agy mascot -->
+  <g>
+    <g>
+      <rect x="711.8" y="755.5999999999999" width="17.6" height="4.4" fill="#94A3B8"/>
+      <rect x="714" y="746.8" width="11" height="11" fill="#CBD5E1"/>
+      <rect x="716.1999999999999" y="749" width="6.6000000000000005" height="6.6000000000000005" fill="#0F172A"/>
+      <rect x="716.1999999999999" y="749" width="4.4" height="2.2" fill="#34D399" class="tw1"/>
+      <rect x="716.1999999999999" y="753.4" width="6.6000000000000005" height="2.2" fill="#38BDF8"/>
+      <rect x="716.1999999999999" y="740.1999999999999" width="4.4" height="2.2" fill="#F87171" class="rise1"/>
+      <rect x="720.5999999999999" y="735.8" width="4.4" height="2.2" fill="#4ADE80" class="rise2"/>
+    </g>
+    <g class="mascot-type"><animateTransform attributeName="transform" type="translate" values="0 0; 0 -3; 0 0" dur="0.48s" repeatCount="indefinite" />
+      
+      <rect x="751.4" y="720" width="2.2" height="2.2" fill="#f0b231"/><rect x="753.6" y="720" width="2.2" height="2.2" fill="#f0a735"/><rect x="755.8" y="720" width="2.2" height="2.2" fill="#f0953c"/><rect x="758" y="720" width="2.2" height="2.2" fill="#ef8443"/><rect x="749.2" y="722.2" width="2.2" height="2.2" fill="#edb631"/><rect x="751.4" y="722.2" width="2.2" height="2.2" fill="#f0b231"/><rect x="753.6" y="722.2" width="2.2" height="2.2" fill="#f0a536"/><rect x="755.8" y="722.2" width="2.2" height="2.2" fill="#ef8f3e"/><rect x="758" y="722.2" width="2.2" height="2.2" fill="#ef7b45"/><rect x="760.2" y="722.2" width="2.2" height="2.2" fill="#ee724a"/><rect x="747" y="724.4" width="2.2" height="2.2" fill="#dcb63d"/><rect x="749.2" y="724.4" width="2.2" height="2.2" fill="#e6b537"/><rect x="751.4" y="724.4" width="2.2" height="2.2" fill="#ebaf36"/><rect x="753.6" y="724.4" width="2.2" height="2.2" fill="#ed9f3b"/><rect x="755.8" y="724.4" width="2.2" height="2.2" fill="#ed8743"/><rect x="758" y="724.4" width="2.2" height="2.2" fill="#ee7549"/><rect x="760.2" y="724.4" width="2.2" height="2.2" fill="#ed6e4d"/><rect x="762.4" y="724.4" width="2.2" height="2.2" fill="#ea6e53"/><rect x="747" y="726.6" width="2.2" height="2.2" fill="#c4b54d"/><rect x="749.2" y="726.6" width="2.2" height="2.2" fill="#d4b145"/><rect x="751.4" y="726.6" width="2.2" height="2.2" fill="#dea942"/><rect x="753.6" y="726.6" width="2.2" height="2.2" fill="#e39846"/><rect x="755.8" y="726.6" width="2.2" height="2.2" fill="#e7824b"/><rect x="758" y="726.6" width="2.2" height="2.2" fill="#e97450"/><rect x="760.2" y="726.6" width="2.2" height="2.2" fill="#e86e55"/><rect x="762.4" y="726.6" width="2.2" height="2.2" fill="#e46f5d"/><rect x="744.8" y="728.8" width="2.2" height="2.2" fill="#8dba6a"/><rect x="747" y="728.8" width="2.2" height="2.2" fill="#9cb764"/><rect x="749.2" y="728.8" width="2.2" height="2.2" fill="#afb05d"/><rect x="751.4" y="728.8" width="2.2" height="2.2" fill="#c1a55a"/><rect x="753.6" y="728.8" width="2.2" height="2.2" fill="#ce955a"/><rect x="755.8" y="728.8" width="2.2" height="2.2" fill="#d6835d"/><rect x="758" y="728.8" width="2.2" height="2.2" fill="#db7861"/><rect x="760.2" y="728.8" width="2.2" height="2.2" fill="#db7368"/><rect x="762.4" y="728.8" width="2.2" height="2.2" fill="#d57475"/><rect x="764.6" y="728.8" width="2.2" height="2.2" fill="#ce7784"/><rect x="744.8" y="731" width="2.2" height="2.2" fill="#6ebf79"/><rect x="747" y="731" width="2.2" height="2.2" fill="#75bb78"/><rect x="749.2" y="731" width="2.2" height="2.2" fill="#85b378"/><rect x="751.4" y="731" width="2.2" height="2.2" fill="#98a679"/><rect x="753.6" y="731" width="2.2" height="2.2" fill="#a9977c"/><rect x="755.8" y="731" width="2.2" height="2.2" fill="#b6897f"/><rect x="758" y="731" width="2.2" height="2.2" fill="#bf8084"/><rect x="760.2" y="731" width="2.2" height="2.2" fill="#c17c8f"/><rect x="762.4" y="731" width="2.2" height="2.2" fill="#bf7c9e"/><rect x="764.6" y="731" width="2.2" height="2.2" fill="#bc7eaa"/><rect x="742.6" y="733.2" width="2.2" height="2.2" fill="#5fc280"/><rect x="744.8" y="733.2" width="2.2" height="2.2" fill="#5ec280"/><rect x="747" y="733.2" width="2.2" height="2.2" fill="#60bf82"/><rect x="749.2" y="733.2" width="2.2" height="2.2" fill="#69b78a"/><rect x="751.4" y="733.2" width="2.2" height="2.2" fill="#75a897"/><rect x="753.6" y="733.2" width="2.2" height="2.2" fill="#8199a3"/><rect x="755.8" y="733.2" width="2.2" height="2.2" fill="#8e8eab"/><rect x="758" y="733.2" width="2.2" height="2.2" fill="#9c87b0"/><rect x="760.2" y="733.2" width="2.2" height="2.2" fill="#a783b9"/><rect x="762.4" y="733.2" width="2.2" height="2.2" fill="#ac82c4"/><rect x="764.6" y="733.2" width="2.2" height="2.2" fill="#ae82c9"/><rect x="766.8" y="733.2" width="2.2" height="2.2" fill="#ae82c9"/><rect x="742.6" y="735.4" width="2.2" height="2.2" fill="#59c285"/><rect x="744.8" y="735.4" width="2.2" height="2.2" fill="#58c285"/><rect x="747" y="735.4" width="2.2" height="2.2" fill="#58bf8a"/><rect x="749.2" y="735.4" width="2.2" height="2.2" fill="#5cb598"/><rect x="751.4" y="735.4" width="2.2" height="2.2" fill="#60a5b0"/><rect x="753.6" y="735.4" width="2.2" height="2.2" fill="#6498c4"/><rect x="755.8" y="735.4" width="2.2" height="2.2" fill="#6d90cd"/><rect x="758" y="735.4" width="2.2" height="2.2" fill="#7f8bcf"/><rect x="760.2" y="735.4" width="2.2" height="2.2" fill="#9487d2"/><rect x="762.4" y="735.4" width="2.2" height="2.2" fill="#a185d7"/><rect x="764.6" y="735.4" width="2.2" height="2.2" fill="#a684d8"/><rect x="766.8" y="735.4" width="2.2" height="2.2" fill="#a684d6"/><rect x="742.6" y="737.6" width="2.2" height="2.2" fill="#57c08c"/><rect x="744.8" y="737.6" width="2.2" height="2.2" fill="#56bf8d"/><rect x="747" y="737.6" width="2.2" height="2.2" fill="#56ba95"/><rect x="749.2" y="737.6" width="2.2" height="2.2" fill="#56afa9"/><rect x="751.4" y="737.6" width="2.2" height="2.2" fill="#559fc6"/><rect x="753.6" y="737.6" width="2.2" height="2.2" fill="#5594da"/><rect x="755.8" y="737.6" width="2.2" height="2.2" fill="#5a90e0"/><rect x="758" y="737.6" width="2.2" height="2.2" fill="#6a8cdf"/><rect x="760.2" y="737.6" width="2.2" height="2.2" fill="#8389de"/><rect x="762.4" y="737.6" width="2.2" height="2.2" fill="#9687de"/><rect x="764.6" y="737.6" width="2.2" height="2.2" fill="#9e86de"/><rect x="766.8" y="737.6" width="2.2" height="2.2" fill="#9f86dc"/><rect x="740.4" y="739.8" width="2.2" height="2.2" fill="#59ba9e"/><rect x="742.6" y="739.8" width="2.2" height="2.2" fill="#57bb9a"/><rect x="744.8" y="739.8" width="2.2" height="2.2" fill="#56b99b"/><rect x="747" y="739.8" width="2.2" height="2.2" fill="#55b3a6"/><rect x="749.2" y="739.8" width="2.2" height="2.2" fill="#53a7bc"/><rect x="751.4" y="739.8" width="2.2" height="2.2" fill="#509ad5"/><rect x="753.6" y="739.8" width="2.2" height="2.2" fill="#4f92e4"/><rect x="755.8" y="739.8" width="2.2" height="2.2" fill="#528fe8"/><rect x="758" y="739.8" width="2.2" height="2.2" fill="#5e8de7"/><rect x="760.2" y="739.8" width="2.2" height="2.2" fill="#738be3"/><rect x="762.4" y="739.8" width="2.2" height="2.2" fill="#8788e2"/><rect x="764.6" y="739.8" width="2.2" height="2.2" fill="#9187e0"/><rect x="766.8" y="739.8" width="2.2" height="2.2" fill="#9287df"/><rect x="769" y="739.8" width="2.2" height="2.2" fill="#8f87dd"/><rect x="740.4" y="742" width="2.2" height="2.2" fill="#59b4b6"/><rect x="742.6" y="742" width="2.2" height="2.2" fill="#57b4b1"/><rect x="744.8" y="742" width="2.2" height="2.2" fill="#56b1b1"/><rect x="747" y="742" width="2.2" height="2.2" fill="#54abb9"/><rect x="749.2" y="742" width="2.2" height="2.2" fill="#52a1cb"/><rect x="760.2" y="742" width="2.2" height="2.2" fill="#688ce6"/><rect x="762.4" y="742" width="2.2" height="2.2" fill="#778ae4"/><rect x="764.6" y="742" width="2.2" height="2.2" fill="#7f89e3"/><rect x="766.8" y="742" width="2.2" height="2.2" fill="#7f89e3"/><rect x="769" y="742" width="2.2" height="2.2" fill="#7b89e3"/><rect x="740.4" y="744.2" width="2.2" height="2.2" fill="#58afd2"/><rect x="742.6" y="744.2" width="2.2" height="2.2" fill="#57aecd"/><rect x="744.8" y="744.2" width="2.2" height="2.2" fill="#56acc9"/><rect x="747" y="744.2" width="2.2" height="2.2" fill="#55a7cb"/><rect x="762.4" y="744.2" width="2.2" height="2.2" fill="#698be7"/><rect x="764.6" y="744.2" width="2.2" height="2.2" fill="#6c8ae8"/><rect x="766.8" y="744.2" width="2.2" height="2.2" fill="#698aea"/><rect x="769" y="744.2" width="2.2" height="2.2" fill="#658aeb"/><rect x="738.2" y="746.4" width="2.2" height="2.2" fill="#56ade9"/><rect x="740.4" y="746.4" width="2.2" height="2.2" fill="#56ace8"/><rect x="742.6" y="746.4" width="2.2" height="2.2" fill="#56ace5"/><rect x="744.8" y="746.4" width="2.2" height="2.2" fill="#56aae0"/><rect x="747" y="746.4" width="2.2" height="2.2" fill="#55a6dc"/><rect x="762.4" y="746.4" width="2.2" height="2.2" fill="#5d8ceb"/><rect x="764.6" y="746.4" width="2.2" height="2.2" fill="#5a8bee"/><rect x="766.8" y="746.4" width="2.2" height="2.2" fill="#578af1"/><rect x="769" y="746.4" width="2.2" height="2.2" fill="#548af2"/><rect x="771.2" y="746.4" width="2.2" height="2.2" fill="#548af2"/><rect x="738.2" y="748.6" width="2.2" height="2.2" fill="#55acf4"/><rect x="740.4" y="748.6" width="2.2" height="2.2" fill="#55acf4"/><rect x="742.6" y="748.6" width="2.2" height="2.2" fill="#55abf2"/><rect x="744.8" y="748.6" width="2.2" height="2.2" fill="#55aaef"/><rect x="764.6" y="748.6" width="2.2" height="2.2" fill="#508bf4"/><rect x="766.8" y="748.6" width="2.2" height="2.2" fill="#4d8af6"/><rect x="769" y="748.6" width="2.2" height="2.2" fill="#4c8af6"/><rect x="771.2" y="748.6" width="2.2" height="2.2" fill="#4c8af6"/><rect x="738.2" y="750.8" width="2.2" height="2.2" fill="#55acf8"/><rect x="740.4" y="750.8" width="2.2" height="2.2" fill="#55acf8"/><rect x="742.6" y="750.8" width="2.2" height="2.2" fill="#55abf8"/><rect x="766.8" y="750.8" width="2.2" height="2.2" fill="#498af8"/><rect x="769" y="750.8" width="2.2" height="2.2" fill="#498af8"/><rect x="771.2" y="750.8" width="2.2" height="2.2" fill="#498af8"/><rect x="736" y="753" width="2.2" height="2.2" fill="#55acf8"/><rect x="738.2" y="753" width="2.2" height="2.2" fill="#55acf9"/><rect x="740.4" y="753" width="2.2" height="2.2" fill="#54acfa"/><rect x="742.6" y="753" width="2.2" height="2.2" fill="#54acfa"/><rect x="766.8" y="753" width="2.2" height="2.2" fill="#488af9"/><rect x="769" y="753" width="2.2" height="2.2" fill="#488af9"/><rect x="771.2" y="753" width="2.2" height="2.2" fill="#488af9"/><rect x="773.4" y="753" width="2.2" height="2.2" fill="#498af8"/><rect x="736" y="755.2" width="2.2" height="2.2" fill="#55acf9"/><rect x="738.2" y="755.2" width="2.2" height="2.2" fill="#55acfa"/><rect x="740.4" y="755.2" width="2.2" height="2.2" fill="#54acfa"/><rect x="769" y="755.2" width="2.2" height="2.2" fill="#478af9"/><rect x="771.2" y="755.2" width="2.2" height="2.2" fill="#488af9"/><rect x="773.4" y="755.2" width="2.2" height="2.2" fill="#498af8"/><rect x="736" y="757.4" width="2.2" height="2.2" fill="#55abf8"/><rect x="738.2" y="757.4" width="2.2" height="2.2" fill="#55acf9"/><rect x="771.2" y="757.4" width="2.2" height="2.2" fill="#488af8"/><rect x="773.4" y="757.4" width="2.2" height="2.2" fill="#498af8"/>
+      <g class="eyes-blink">
+    <rect x="751.2" y="731" width="3" height="6" fill="#0E1220"/>
+    <rect x="761" y="731" width="3" height="6" fill="#0E1220"/>
+  </g>
+      
+      <!-- Signature 1C Zero-G Pixel Stars & '+' sparkle -->
+      <rect x="738.2" y="724.4" width="2.2" height="2.2" fill="#FACC15" class="tw1"/>
+      <rect x="771.2" y="722.2" width="2.2" height="2.2" fill="#F95D4B" class="tw2"/>
+      <rect x="731.6" y="737.6" width="2.2" height="2.2" fill="#4ADE80" class="tw2"/>
+      <rect x="775.6" y="742" width="2.2" height="6.6000000000000005" fill="#60A5FA" class="tw1"/>
+      <rect x="773.4" y="744.2" width="6.6000000000000005" height="2.2" fill="#60A5FA" class="tw1"/>
+    </g>
+  </g>
+  <!-- Mock Antigravity message box -->
+  <rect x="652" y="760" width="156" height="54" rx="12" fill="#17181e" stroke="#2b2e39" stroke-width="1"/>
+  <text x="664" y="781" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.5" fill="#7c8496">Swapping red -> green diffs</text>
+  <line x1="662" y1="791" x2="798" y2="791" stroke="#262934" stroke-width="1"/>
+  <circle cx="670" cy="802" r="3" fill="#4a90fa"/>
+  <text x="678" y="805" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="9.5" fill="#d7dce6">Antigravity</text>
+  <rect x="782" y="795" width="16" height="14" rx="4" fill="#4a90fa"/>
+  <text x="790" y="805" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff">↑</text>
+</svg>

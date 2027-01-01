@@ -1,55 +1,80 @@
 <div align="center">
-  <img src="assets/logo.svg" alt="Busy Agy mascot" width="96" height="96" />
+  <img src="assets/logo.svg" alt="Busy Agy mascot" width="92" height="92" />
   <h1>Busy Agy</h1>
   <p>
     A small pixel-art <strong>Google Antigravity</strong> mascot perched on top of the chat message box that acts out what Antigravity and its subagents are doing in real time.
   </p>
   <p>
+    <img alt="Built with Antigravity" src="https://img.shields.io/badge/built%20with-Google%20Antigravity-4285f4?style=flat-square" />
     <img alt="Zero Dependencies" src="https://img.shields.io/badge/dependencies-0-34a853?style=flat-square" />
-    <img alt="Node 18+" src="https://img.shields.io/badge/node-%3E%3D18-4285f4?style=flat-square" />
+    <img alt="Node 18+" src="https://img.shields.io/badge/node-%3E%3D18-60a5fa?style=flat-square" />
     <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-fbbc05?style=flat-square" />
   </p>
+  <br />
+  <img src="assets/previews/hero.svg" alt="Busy Agy perched on the Antigravity message box" width="600" />
 </div>
 
 ---
 
-## Credits & Inspiration
+## Live Animation Previews
 
-Inspired by **[`samyin999/busy-clawd`](https://github.com/samyin999/busy-clawd)** — the original animated pixel-art mascot for Claude Code. Huge credit to **[@samyin999](https://github.com/samyin999)** for the original concept, real-time tool-acting animations, and subagent squad idea!
+Busy Agy reacts automatically to Antigravity lifecycle hooks (`SessionStart`, `PreInvocation`, `PreToolUse`, `PostToolUse`, `Stop`):
 
-> *Busy Agy is an independent, community-made plugin built for Google Antigravity and is not officially affiliated with or endorsed by Google.*
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="assets/previews/idle.svg" alt="Idle patrol and flip loop" width="260" /><br />
+      <strong>Idle Loop</strong><br />
+      <sub>Zero-G patrol, hops &amp; 360° flip</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/previews/coding.svg" alt="Coding animation" width="260" /><br />
+      <strong>Coding</strong><br />
+      <sub>Pixel laptop + red → green diffs</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/previews/reading.svg" alt="Reading animation" width="260" /><br />
+      <strong>Reading</strong><br />
+      <sub>Floating file card + blue scan beam</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="assets/previews/running.svg" alt="Terminal animation" width="260" /><br />
+      <strong>Terminal</strong><br />
+      <sub>Mini pixel terminal with <code>&gt;_</code> prompt</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/previews/swarm.svg" alt="Subagent swarm animation" width="260" /><br />
+      <strong>Swarm</strong><br />
+      <sub>Mini hatted buddies + paper airplane</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/previews/done.svg" alt="Done celebration animation" width="260" /><br />
+      <strong>Done</strong><br />
+      <sub>Happy <code>^ ^</code> bounce + 4-color confetti</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
 ## Features
 
-### Live Chat-Box Mascot (`chatColumn` Animated SVG Theme)
-Driven directly by Antigravity lifecycle hooks (`SessionStart`, `PreInvocation`, `PreToolUse`, `PostToolUse`, `Stop`), Busy Agy animates smoothly above your real chat input box:
-
-| State | Triggered By | What Busy Agy Does |
-| :--- | :--- | :--- |
-| **Idle** | `SessionStart` | Loops a playful zero-G patrol, hops, look-around, and 360° backflip |
-| **Thinking** | `PreInvocation` | Levitates with 4 orbiting Google-spectrum pixel dots |
-| **Coding** | `edit_file`, `write_file`, `apply_edits` | Opens a tiny pixel laptop and swaps red diff blocks to green |
-| **Reading** | `read_file`, `quick_outline`, `read_slices` | Floats a pixel document card with a live blue scanning beam |
-| **Searching** | `batch_search`, `search_web`, `grep` | Sweeps a glowing pixel magnifying glass |
-| **Terminal** | `run_command`, `run_checks` | Runs a mini pixel terminal with a blinking green `>_` prompt |
-| **Swarm** | `invoke_subagent`, `swarm` | Summons mini hatted 1C-Agys passing a gliding pixel paper airplane |
-| **Done** | `Stop` | Happy bounce, `^ ^` eyes, and 4-color pixel confetti |
-
-### Interactive 60fps Stage (MCP App)
-Open Busy Agy in the side pane (**"Open Busy Agy"**) or inline (**"Perch Busy Agy in chat"**) for full interactivity:
-- **Drag & Toss physics** with soft edge bounces
-- **Click to hop** · **Double-click for a 360° zero-G backflip**
-- **Cursor eye-tracking & petting** (rub Busy Agy's head for floating pixel hearts)
-- **Toys:** Feed Stars (Busy Agy jumps to catch them!), Launch Pixel Rockets, 0G Drift mode, and adjustable subagent squad size (1–5)
-- **Wardrobe:** `1C Pure`, `Wizard`, `Pirate`, `Crown`, `Headphones`, `Halo`, `Orbit Ring`, and `Glint Eyes` (synced live with your chat-box wallpaper)
+- **Live Chat-Box Mascot (`chatColumn` Animated SVG Theme):** Renders directly above your real Antigravity message box using native SVG `<animateTransform>` motion at a relaxed, cozy pace.
+- **Interactive 60fps Stage (MCP App):** Ask **"Open Busy Agy"** or **"Perch Busy Agy in chat"** for full interactivity:
+  - **Drag & Toss physics** with soft edge bounces
+  - **Click to hop** · **Double-click for a 360° zero-G backflip**
+  - **Cursor eye-tracking & petting** (rub Busy Agy's head for floating pixel hearts)
+  - **Toys:** Feed Stars (Busy Agy jumps to catch them!), Launch Pixel Rockets, 0G Drift mode, and adjustable subagent squad size (1–5)
+  - **Wardrobe:** `1C Pure`, `Wizard`, `Pirate`, `Crown`, `Headphones`, `Halo`, `Orbit Ring`, and `Glint Eyes` (synced live with your chat-box wallpaper)
+- **Zero Dependencies:** Pure Node.js 18+ and self-contained HTML/SVG — no `npm install` needed.
 
 ---
 
 ## Quick Start
 
-**Requirements:** [Node.js 18+](https://nodejs.org/) (zero npm packages required).
+**Requirements:** [Node.js 18+](https://nodejs.org/).
 
 ### 1. Install into Antigravity
 - **Windows:** Double-click `install.bat` (or run `node scripts/install.mjs`)
@@ -79,36 +104,22 @@ Ask Antigravity:
 
 ---
 
-## Project Structure
+## Contributors
 
-```text
-agy-busy/
-├── .github/workflows/ci.yml  # GitHub Actions CI
-├── assets/
-│   ├── logo.svg              # Plugin icon (1C pixel-art Antigravity mascot)
-│   └── chat-mascot.svg       # Live animated SVG wallpaper (updated by hooks)
-├── lib/
-│   ├── state.mjs             # Atomic state store & tool-to-action mapper
-│   └── svg-mascot.mjs        # Native SVG + SMIL animation renderer
-├── scripts/
-│   ├── hook-handler.mjs      # Fast Antigravity lifecycle hook handler
-│   ├── install.mjs           # Cross-platform plugin installer/uninstaller
-│   ├── preview.mjs           # Standalone local HTTP preview server
-│   └── test.mjs              # 24-check automated verification suite
-├── server/
-│   └── mcp-server.mjs        # Zero-dependency stdio MCP App server
-├── skills/busy-agy/SKILL.md  # Antigravity agent skill
-├── themes/
-│   ├── busy-agy-dark.json    # Dark chatColumn wallpaper theme
-│   └── busy-agy-light.json   # Light chatColumn wallpaper theme
-├── ui/stage.html             # Self-contained 60fps interactive Canvas MCP App
-├── hooks.json                # Antigravity lifecycle hook bindings
-├── mcp_config.json           # MCP server registration
-├── plugin.json               # Antigravity plugin manifest
-├── install.bat / install.sh  # One-click installers
-├── CONTRIBUTING.md
-└── LICENSE
-```
+This project was designed, built, and tested collaboratively using **[Google Antigravity](https://antigravity.google)** (agentic AI assistant by Google DeepMind):
+
+| Contributor | Role |
+| :--- | :--- |
+| **[@SaadBelal](https://github.com/SaadBelal)** | Creator, art direction, product design & maintainer |
+| **Antigravity (Google DeepMind)** | AI co-author — pixel-art engine, hooks, MCP App stage, animated SVG renderer & test suite |
+
+---
+
+## Credits & Inspiration
+
+Inspired by **[`samyin999/busy-clawd`](https://github.com/samyin999/busy-clawd)** — the original animated pixel-art mascot for Claude Code. Huge credit to **[@samyin999](https://github.com/samyin999)** for the original concept, real-time tool-acting animations, and subagent squad idea!
+
+> *Busy Agy is an independent, community-made plugin built for Google Antigravity and is not officially affiliated with or endorsed by Google.*
 
 ---
 
