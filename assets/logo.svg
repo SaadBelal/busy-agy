@@ -23,7 +23,7 @@
   <rect x="88" y="80" width="20" height="12" fill="#468AF8"/>
   <rect x="16" y="92" width="16" height="12" fill="#5BB2FF"/>
   <rect x="96" y="92" width="16" height="12" fill="#468AF8"/>
-  <!-- Clawd-style vertical pixel eyes -->
+  <!-- Vertical pixel eyes -->
   <rect x="44" y="42" width="8" height="16" fill="#0E1220"/>
   <rect x="76" y="42" width="8" height="16" fill="#0E1220"/>
   <!-- Zero-G pixel stars -->
