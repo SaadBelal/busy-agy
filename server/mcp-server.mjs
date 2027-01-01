@@ -24,6 +24,7 @@ const TOOLS = [
       properties: {
         act: { type: 'string', enum: [...VALID_ACTS], description: 'Optional initial animation state.' },
         hat: { type: 'string', enum: [...VALID_HATS], description: 'Optional hat or accessory.' },
+        conversationId: { type: 'string', description: 'Optional conversation ID to bind this perch to.' },
       },
     },
     _meta: {
@@ -36,7 +37,9 @@ const TOOLS = [
     description: 'Open the full Busy Agy side-panel stage with live hook animations and costume wardrobe.',
     inputSchema: {
       type: 'object',
-      properties: {},
+      properties: {
+        conversationId: { type: 'string', description: 'Optional conversation ID to track in this stage.' },
+      },
     },
     _meta: {
       ui: { resourceUri: APP_URI },
@@ -57,6 +60,7 @@ const TOOLS = [
         act: { type: 'string', enum: [...VALID_ACTS] },
         detail: { type: 'string' },
         subagentCount: { type: 'integer', minimum: 0, maximum: 5 },
+        conversationId: { type: 'string' },
       },
       required: ['act'],
     },
@@ -83,10 +87,12 @@ const TOOLS = [
   {
     name: 'get_state',
     title: 'Get Busy Agy state',
-    description: 'Read current live Busy Agy animation and wardrobe state.',
+    description: 'Read current live Busy Agy animation and wardrobe state (optionally scoped to a conversationId).',
     inputSchema: {
       type: 'object',
-      properties: {},
+      properties: {
+        conversationId: { type: 'string' },
+      },
     },
     _meta: {
       ui: { visibility: ['model', 'app'] },
@@ -107,11 +113,15 @@ function replyError(id, code, message) {
 }
 
 function handleToolCall(name, args = {}) {
+  const convId = typeof args.conversationId === 'string' ? args.conversationId : '';
+
   if (name === 'perch_in_chat') {
     const patch = {};
     if (args.act && VALID_ACTS.has(args.act)) patch.act = args.act;
     if (args.hat && VALID_HATS.has(args.hat)) patch.hat = args.hat;
-    const st = Object.keys(patch).length ? writeState(patch, DATA_DIR) : readState(DATA_DIR);
+    const st = Object.keys(patch).length
+      ? writeState(patch, DATA_DIR, convId)
+      : readState(DATA_DIR, convId);
     return {
       content: [{ type: 'text', text: `Busy Agy perched inline (${st.act}, hat=${st.hat}).` }],
       structuredContent: { ...st, compact: true },
@@ -119,7 +129,7 @@ function handleToolCall(name, args = {}) {
   }
 
   if (name === 'open_stage') {
-    const st = readState(DATA_DIR);
+    const st = readState(DATA_DIR, convId);
     return {
       content: [{ type: 'text', text: `Busy Agy stage opened (${st.act}, hat=${st.hat}).` }],
       structuredContent: { ...st, compact: false },
@@ -134,6 +144,7 @@ function handleToolCall(name, args = {}) {
         ...(args.subagentCount !== undefined ? { subagentCount: args.subagentCount } : {}),
       },
       DATA_DIR,
+      convId,
     );
     return {
       content: [{ type: 'text', text: `Busy Agy is now ${st.act} (${st.detail}).` }],
@@ -146,7 +157,7 @@ function handleToolCall(name, args = {}) {
     if (args.hat !== undefined) patch.hat = args.hat;
     if (args.glintEyes !== undefined) patch.glintEyes = Boolean(args.glintEyes);
     if (args.perch !== undefined) patch.perch = args.perch;
-    const st = writeState(patch, DATA_DIR);
+    const st = writeState(patch, DATA_DIR, convId);
     return {
       content: [{ type: 'text', text: `Busy Agy updated (hat=${st.hat}, glintEyes=${st.glintEyes}, perch=${st.perch}).` }],
       structuredContent: st,
@@ -154,7 +165,7 @@ function handleToolCall(name, args = {}) {
   }
 
   if (name === 'get_state') {
-    const st = readState(DATA_DIR);
+    const st = readState(DATA_DIR, convId);
     return {
       content: [{ type: 'text', text: JSON.stringify(st) }],
       structuredContent: st,

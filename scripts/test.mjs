@@ -247,6 +247,16 @@ function testHooksAndHoldWindow() {
     assert.ok(svg.includes('mascot-done'));
   });
 
+  check('Separate state per chat isolates conv-A and conv-B independently', () => {
+    runHook('PreToolUse', { conversationId: 'conv-A', toolCall: { id: 'a1', name: 'edit_file', args: {} } });
+    runHook('PreToolUse', { conversationId: 'conv-B', toolCall: { id: 'b1', name: 'read_file', args: {} } });
+    runHook('Stop', { conversationId: 'conv-B', fullyIdle: true });
+
+    const store = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8'));
+    assert.equal(store.chats['conv-A'].act, 'coding', 'conv-A must remain coding when conv-B stops');
+    assert.equal(store.chats['conv-B'].act, 'done', 'conv-B must be done');
+  });
+
   check('Malformed or empty stdin fails open gracefully (exit 0)', () => {
     runHook('PreToolUse', {}, '{not valid json');
     runHook('SessionStart', {}, '');

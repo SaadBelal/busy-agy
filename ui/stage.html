@@ -323,6 +323,7 @@
       hat: 'none',
       glintEyes: false,
       compact: false,
+      conversationId: '',
       seq: 0
     };
 
@@ -1028,6 +1029,9 @@
       if (typeof data.hat === 'string') state.hat = data.hat;
       if (typeof data.glintEyes === 'boolean') state.glintEyes = data.glintEyes;
       if (typeof data.compact === 'boolean') state.compact = data.compact;
+      if (!state.conversationId && typeof data.conversationId === 'string' && data.conversationId) {
+        state.conversationId = data.conversationId;
+      }
       if (typeof data.seq === 'number') state.seq = data.seq;
       if (state.act === 'swarm' && Math.abs(phys.x - 250) > 40 && !phys.dragging) {
         phys.x = 250;
@@ -1042,7 +1046,12 @@
       state.detail = btn.dataset.act === 'swarm' ? `${state.subagentCount} mini subagents active` : btn.dataset.act;
       if (state.act === 'swarm') phys.x = 250;
       syncUI();
-      mcpCallTool('trigger_action', { act: state.act, detail: state.detail, subagentCount: state.subagentCount });
+      mcpCallTool('trigger_action', {
+        act: state.act,
+        detail: state.detail,
+        subagentCount: state.subagentCount,
+        ...(state.conversationId ? { conversationId: state.conversationId } : {})
+      });
     });
 
     document.getElementById('hat-pills').addEventListener('click', e => {
@@ -1198,7 +1207,7 @@
         postRpc({ jsonrpc: '2.0', method: 'ui/notifications/initialized', params: {} });
         reportSize();
         setInterval(async () => {
-          const r = await mcpCallTool('get_state', {});
+          const r = await mcpCallTool('get_state', state.conversationId ? { conversationId: state.conversationId } : {});
           if (r && r.structuredContent && r.structuredContent.seq !== state.seq) {
             applyServerState(r.structuredContent);
           }

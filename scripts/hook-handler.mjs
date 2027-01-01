@@ -55,16 +55,21 @@ async function main() {
 
   const eventName = payload.hookEventName || cliEvent || 'SessionStart';
   const toolName = extractToolName(payload);
+  const conversationId = String(payload.conversationId || '');
 
   if (eventName === 'SessionStart') {
-    writeState({
-      act: 'idle',
-      detail: 'ready on the message box',
-      toolName: '',
-      subagentCount: 0,
-    });
+    writeState(
+      {
+        act: 'idle',
+        detail: 'ready on the message box',
+        toolName: '',
+        subagentCount: 0,
+      },
+      undefined,
+      conversationId,
+    );
   } else if (eventName === 'PreInvocation') {
-    const prev = readState();
+    const prev = readState(undefined, conversationId);
     const ageMs = Date.now() - (prev.updatedAt || 0);
     // Keep recent tool animations visible long enough for the wallpaper watcher
     // to pick them up instead of immediately clobbering them with 'thinking'.
@@ -72,48 +77,69 @@ async function main() {
       prev.act &&
       prev.act !== 'idle' &&
       prev.act !== 'done' &&
+      prev.act !== 'waiting' &&
       prev.act !== 'thinking' &&
       ageMs < 3000;
     if (!keepTool) {
-      writeState({
-        act: 'thinking',
-        detail: 'thinking in zero-G...',
-        toolName: '',
-      });
+      writeState(
+        {
+          act: 'thinking',
+          detail: 'thinking in zero-G...',
+          toolName: '',
+        },
+        undefined,
+        conversationId,
+      );
     }
   } else if (eventName === 'PreToolUse') {
     const mapped = mapToolToAction(toolName);
-    const prev = readState();
+    const prev = readState(undefined, conversationId);
     const nextSub = mapped.bumpSubagent
       ? Math.min(5, Math.max(2, (prev.subagentCount || 0) + 1))
       : prev.subagentCount;
-    writeState({
-      act: mapped.act,
-      detail: mapped.detail,
-      toolName,
-      subagentCount: nextSub,
-    });
+    writeState(
+      {
+        act: mapped.act,
+        detail: mapped.detail,
+        toolName,
+        subagentCount: nextSub,
+      },
+      undefined,
+      conversationId,
+    );
   } else if (eventName === 'PostToolUse') {
-    const prev = readState();
+    const prev = readState(undefined, conversationId);
     const isSubagent = /(subagent|swarm)/i.test(toolName);
-    writeState({
-      detail: toolName ? `finished ${toolName}` : prev.detail,
-      subagentCount: isSubagent ? Math.max(0, (prev.subagentCount || 1) - 1) : prev.subagentCount,
-    });
+    writeState(
+      {
+        detail: toolName ? `finished ${toolName}` : prev.detail,
+        subagentCount: isSubagent ? Math.max(0, (prev.subagentCount || 1) - 1) : prev.subagentCount,
+      },
+      undefined,
+      conversationId,
+    );
   } else if (eventName === 'Stop') {
     if (payload.fullyIdle === false) {
-      writeState({
-        act: 'waiting',
-        detail: 'background task running...',
-        toolName: '',
-      });
+      writeState(
+        {
+          act: 'waiting',
+          detail: 'background task running...',
+          toolName: '',
+        },
+        undefined,
+        conversationId,
+      );
     } else {
-      writeState({
-        act: 'done',
-        detail: 'task complete!',
-        toolName: '',
-        subagentCount: 0,
-      });
+      writeState(
+        {
+          act: 'done',
+          detail: 'task complete!',
+          toolName: '',
+          subagentCount: 0,
+        },
+        undefined,
+        conversationId,
+      );
     }
   }
 
