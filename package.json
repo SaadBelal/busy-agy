@@ -1,6 +1,6 @@
 {
   "name": "busy-agy",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "type": "module",
   "description": "A small pixel-art Antigravity mascot perched on the message box that acts out what Antigravity and its subagents are doing in real time.",
@@ -8,7 +8,7 @@
     "install-plugin": "node scripts/install.mjs",
     "uninstall-plugin": "node scripts/install.mjs --uninstall",
     "preview": "node scripts/preview.mjs",
-    "test": "node scripts/test.mjs && node scripts/test-live.mjs"
+    "test": "node scripts/test.mjs && node scripts/test-live.mjs && node scripts/test-install.mjs"
   },
   "engines": {
     "node": ">=18.0.0"

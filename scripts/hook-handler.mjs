@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { TOOL_HOLD_MS } from '../lib/live-wallpaper.mjs';
 import { mapToolToAction, readState, writeState } from '../lib/state.mjs';
 
 const cliEvent = process.argv[2] || '';
@@ -80,7 +81,9 @@ async function main() {
       prev.act !== 'waiting' &&
       prev.act !== 'thinking' &&
       ageMs < 3000;
-    if (!keepTool) {
+    if (keepTool) {
+      writeState({ thinkAfter: Date.now() + TOOL_HOLD_MS }, undefined, conversationId);
+    } else {
       writeState(
         {
           act: 'thinking',

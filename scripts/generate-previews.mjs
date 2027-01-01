@@ -29,10 +29,10 @@ function buildPreviewCard(state, label, promptText, viewBox) {
   ${styleBlock}
   <!-- Dark Antigravity IDE backdrop -->
   <rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" rx="12" fill="#0f1014"/>
-  <!-- State pill label -->
+${label ? `  <!-- State pill label -->
   <rect x="${vx + 12}" y="${vy + 10}" width="78" height="18" rx="9" fill="#1b1c22" stroke="#2c2f3a" stroke-width="1"/>
   <text x="${vx + 51}" y="${vy + 22}" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#9aa2b1">${label}</text>
-  <!-- Live animated 1C Busy Agy mascot -->
+` : ''}  <!-- Live animated 1C Busy Agy mascot -->
   ${mascotGroup}
   <!-- Mock Antigravity message box -->
   <rect x="${boxX}" y="${boxY}" width="${boxW}" height="${boxH}" rx="12" fill="#17181e" stroke="#2b2e39" stroke-width="1"/>
@@ -57,43 +57,91 @@ const PREVIEWS = [
   {
     file: 'idle.svg',
     state: { act: 'idle', hat: 'none' },
-    label: 'IDLE LOOP',
     prompt: 'Patrol · hop · 360° flip',
     viewBox: [640, 682, 180, 144],
   },
   {
     file: 'coding.svg',
     state: { act: 'coding', hat: 'none' },
-    label: 'CODING',
     prompt: 'Swapping red -> green diffs',
     viewBox: [640, 682, 180, 144],
   },
   {
     file: 'reading.svg',
     state: { act: 'reading', hat: 'none' },
-    label: 'READING',
     prompt: 'Scanning workspace files',
     viewBox: [640, 682, 180, 144],
   },
   {
     file: 'running.svg',
     state: { act: 'running', hat: 'none' },
-    label: 'TERMINAL',
     prompt: 'Running npm test...',
     viewBox: [640, 682, 180, 144],
   },
   {
     file: 'swarm.svg',
     state: { act: 'swarm', hat: 'none', subagentCount: 3 },
-    label: 'SWARM (3)',
     prompt: 'Subagents + paper airplane',
-    viewBox: [596, 682, 224, 144],
+    viewBox: [596, 647, 224, 179],
   },
   {
     file: 'done.svg',
     state: { act: 'done', hat: 'none' },
-    label: 'DONE!',
     prompt: 'All checks passed!',
+    viewBox: [640, 682, 180, 144],
+  },
+  {
+    file: 'thinking.svg',
+    state: { act: 'thinking', hat: 'none' },
+    prompt: 'Planning the next step...',
+    viewBox: [640, 682, 180, 144],
+  },
+  {
+    file: 'searching.svg',
+    state: { act: 'searching', hat: 'none' },
+    prompt: 'Looking through the code',
+    viewBox: [640, 682, 180, 144],
+  },
+  {
+    file: 'browsing.svg',
+    state: { act: 'browsing', hat: 'none' },
+    prompt: 'Searching the web',
+    viewBox: [640, 682, 180, 144],
+  },
+  {
+    file: 'writing.svg',
+    state: { act: 'writing', hat: 'none' },
+    prompt: 'Writing notes',
+    viewBox: [640, 682, 180, 144],
+  },
+  {
+    file: 'testing.svg',
+    state: { act: 'testing', hat: 'none' },
+    prompt: 'Running the tests',
+    viewBox: [640, 682, 180, 144],
+  },
+  {
+    file: 'waiting.svg',
+    state: { act: 'waiting', hat: 'none' },
+    prompt: 'Waiting for background work',
+    viewBox: [640, 682, 180, 144],
+  },
+  {
+    file: 'error.svg',
+    state: { act: 'error', hat: 'none' },
+    prompt: 'Something went wrong',
+    viewBox: [640, 682, 180, 144],
+  },
+  {
+    file: 'wizard.svg',
+    state: { act: 'deepthink', hat: 'wizard' },
+    prompt: 'Deep thinking, wizard hat on',
+    viewBox: [640, 682, 180, 144],
+  },
+  {
+    file: 'headphones.svg',
+    state: { act: 'music', hat: 'headphones' },
+    prompt: 'Vibing between tasks',
     viewBox: [640, 682, 180, 144],
   },
 ];

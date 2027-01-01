@@ -203,7 +203,7 @@ rl.on('line', line => {
   if (method === 'initialize') {
     return reply(id, {
       protocolVersion: params?.protocolVersion || '2025-03-26',
-      serverInfo: { name: 'busy-agy-stage', version: '0.1.0' },
+      serverInfo: { name: 'busy-agy-stage', version: '0.1.2' },
       capabilities: {
         tools: {},
         resources: {},

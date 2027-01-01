@@ -9,8 +9,4 @@ if errorlevel 1 (
 )
 node scripts/install.mjs
 echo.
-echo Next step in Antigravity:
-echo   1. Open Plugins ^> Busy Agy ^> Themes
-echo   2. Click Apply on "Busy Agy" (Dark or Light)
-echo.
 pause

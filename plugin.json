@@ -1,7 +1,7 @@
 {
   "name": "busy-agy",
   "displayName": "Busy Agy",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "A small pixel-art Antigravity mascot (1C · Pure + Zero-G Stars) perched on the message box that acts out what Antigravity and its subagents are doing in real time.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
