@@ -111,9 +111,7 @@ This project was designed, built, and tested collaboratively using **[Google Ant
 
 ---
 
-## Credits & Inspiration
-
-Inspired by **[`samyin999/busy-clawd`](https://github.com/samyin999/busy-clawd)** — the original animated pixel-art mascot for Claude Code. Huge credit to **[@samyin999](https://github.com/samyin999)** for the original concept, real-time tool-acting animations, and subagent squad idea!
+## Disclaimer
 
 > *Busy Agy is an independent, community-made plugin built for Google Antigravity and is not officially affiliated with or endorsed by Google.*
 

@@ -3,7 +3,7 @@
   "version": "0.1.1",
   "private": true,
   "type": "module",
-  "description": "A small pixel-art Antigravity mascot perched on the message box that acts out what Antigravity and its subagents are doing in real time (inspired by busy-clawd).",
+  "description": "A small pixel-art Antigravity mascot perched on the message box that acts out what Antigravity and its subagents are doing in real time.",
   "scripts": {
     "install-plugin": "node scripts/install.mjs",
     "uninstall-plugin": "node scripts/install.mjs --uninstall",
