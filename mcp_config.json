@@ -3,8 +3,7 @@
     "stage": {
       "command": "node",
       "args": [
-        "${PLUGIN_ROOT}/server/mcp-server.mjs",
-        "--data-dir=${PLUGIN_DATA}"
+        "${PLUGIN_ROOT}/server/mcp-server.mjs"
       ]
     }
   }

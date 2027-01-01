@@ -10,3 +10,5 @@ npm-debug.log*
 
 # Local state
 state.json
+assets/live/
+wallpaper-owner.json
