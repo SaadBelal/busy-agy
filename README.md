@@ -16,46 +16,172 @@
 
 ---
 
-## Live Animation Previews
+## Animations
 
-Busy Agy reacts automatically to Antigravity lifecycle hooks (`SessionStart`, `PreInvocation`, `PreToolUse`, `PostToolUse`, `Stop`):
+Busy Agy changes by himself as Antigravity works:
 
 <table>
   <tr>
     <td align="center" width="33%">
-      <img src="assets/previews/idle.svg" alt="Idle patrol and flip loop" width="260" /><br />
-      <strong>Idle Loop</strong><br />
-      <sub>Zero-G patrol, hops &amp; 360° flip</sub>
+      <img src="assets/previews/thinking.gif" alt="Thinking animation" width="260" /><br />
+      <strong>Thinking</strong><br />
+      <sub>Thought bubble between steps</sub>
     </td>
     <td align="center" width="33%">
-      <img src="assets/previews/coding.svg" alt="Coding animation" width="260" /><br />
-      <strong>Coding</strong><br />
-      <sub>Pixel laptop + red → green diffs</sub>
+      <img src="assets/previews/running.gif" alt="Terminal animation" width="260" /><br />
+      <strong>Terminal</strong><br />
+      <sub>Mini terminal when he runs a command</sub>
     </td>
     <td align="center" width="33%">
-      <img src="assets/previews/reading.svg" alt="Reading animation" width="260" /><br />
-      <strong>Reading</strong><br />
-      <sub>Floating file card + blue scan beam</sub>
+      <img src="assets/previews/coding.gif" alt="Editing animation" width="260" /><br />
+      <strong>Editing</strong><br />
+      <sub>Pixel laptop, red → green changes</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="33%">
-      <img src="assets/previews/running.svg" alt="Terminal animation" width="260" /><br />
-      <strong>Terminal</strong><br />
-      <sub>Mini pixel terminal with <code>&gt;_</code> prompt</sub>
+      <img src="assets/previews/reading.gif" alt="Reading animation" width="260" /><br />
+      <strong>Reading</strong><br />
+      <sub>File card with a scan beam</sub>
     </td>
     <td align="center" width="33%">
-      <img src="assets/previews/swarm.svg" alt="Subagent swarm animation" width="260" /><br />
-      <strong>Swarm</strong><br />
-      <sub>Mini hatted buddies + paper airplane</sub>
+      <img src="assets/previews/searching.gif" alt="Searching animation" width="260" /><br />
+      <strong>Searching</strong><br />
+      <sub>Magnifying glass over your code</sub>
     </td>
     <td align="center" width="33%">
-      <img src="assets/previews/done.svg" alt="Done celebration animation" width="260" /><br />
+      <img src="assets/previews/browsing.gif" alt="Web animation" width="260" /><br />
+      <strong>Web</strong><br />
+      <sub>Tiny globe for web searches</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="assets/previews/writing.gif" alt="Writing animation" width="260" /><br />
+      <strong>Writing</strong><br />
+      <sub>Notepad and pencil</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/previews/testing.gif" alt="Testing animation" width="260" /><br />
+      <strong>Testing</strong><br />
+      <sub>Checklist while tests run</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/previews/swarm.gif" alt="Subagents animation" width="260" /><br />
+      <strong>Subagents</strong><br />
+      <sub>Mini buddies and a paper airplane</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="assets/previews/waiting.gif" alt="Waiting animation" width="260" /><br />
+      <strong>Waiting</strong><br />
+      <sub>Background work still running</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/previews/error.gif" alt="Error animation" width="260" /><br />
+      <strong>Error</strong><br />
+      <sub>Red alarm when something fails</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/previews/done.gif" alt="Done animation" width="260" /><br />
       <strong>Done</strong><br />
-      <sub>Happy <code>^ ^</code> bounce + 4-color confetti</sub>
+      <sub>Happy bounce and confetti</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="assets/previews/idle.gif" alt="Idle animation" width="260" /><br />
+      <strong>Idle</strong><br />
+      <sub>Patrols, hops and flips</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/previews/wizard.gif" alt="Wizard hat animation" width="260" /><br />
+      <strong>Wizard hat</strong><br />
+      <sub>One of the outfits</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/previews/headphones.gif" alt="Headphones animation" width="260" /><br />
+      <strong>Headphones</strong><br />
+      <sub>Another outfit, with music</sub>
     </td>
   </tr>
 </table>
+
+---
+
+## Install
+
+**You need:** the [Google Antigravity](https://antigravity.google) desktop app and [Node.js](https://nodejs.org/) 18 or newer. To check Node.js, run `node -v` in a terminal. It should print `v18` or higher.
+
+**1. Download Busy Agy.** On the [latest release](https://github.com/SaadBelal/busy-agy/releases/latest), download **Source code (zip)** and unzip it.
+
+**2. Install it.**
+
+<details open>
+<summary><strong>Windows</strong></summary>
+
+Open the unzipped folder and double-click **`install.bat`**.
+
+</details>
+
+<details open>
+<summary><strong>macOS</strong></summary>
+
+Open **Terminal**, type `cd ` (with a space), drag the unzipped folder onto the window and press Enter. Then run:
+
+```bash
+bash install.sh
+```
+
+</details>
+
+<details open>
+<summary><strong>Linux</strong></summary>
+
+Open a terminal in the unzipped folder and run:
+
+```bash
+bash install.sh
+```
+
+</details>
+
+**3. Restart Antigravity.** Quit it completely, then open it again.
+
+**4. Turn on the theme.** In Antigravity, go to **Settings → Appearance**. Under **Dark Theme** (or **Light Theme**), set **Preset** to **Busy Agy**.
+
+**5. Check that it works.** Open a chat that runs on your computer and ask for something small, like *"List the files in this folder"*. Busy Agy sits above the message box and changes as Antigravity works.
+
+> **Remote chats:** the mascot above the message box only follows chats that run on your computer. In a remote chat (the ones with a cloud icon) he doesn't react to what the chat is doing.
+
+### Update
+
+Download the newest release and do steps 1–3 again. Your outfit is kept.
+
+### Uninstall
+
+First switch **Preset** back to another theme in **Settings → Appearance** and quit Antigravity. Then run this in the unzipped folder:
+
+```bash
+node scripts/install.mjs --uninstall
+```
+
+### If something goes wrong
+
+- **He doesn't show up:** check that **Preset** is set to **Busy Agy**, then quit and reopen Antigravity.
+- **He shows up but never changes:** Antigravity may not be able to find Node.js. Run `node -v` in a new terminal, then restart Antigravity. On macOS and Linux, if you installed Node.js with a tool like nvm, install it from [nodejs.org](https://nodejs.org/) or your package manager instead.
+- **The installer says it could not install:** quit Antigravity completely and run it again.
+
+### Tested on
+
+| | Installer, hooks and stage server | Seen in the Antigravity app |
+| :--- | :--- | :--- |
+| **Windows** | Yes, automatically on every change | Yes (Windows 11) |
+| **macOS** | Yes, automatically on every change | Not yet |
+| **Linux** | Yes, automatically on every change | Not yet |
+
+Everything is installed to `.gemini/config/plugins/busy-agy` in your home folder on all three systems.
 
 ---
 
@@ -73,22 +199,6 @@ Busy Agy reacts automatically to Antigravity lifecycle hooks (`SessionStart`, `P
 
 ---
 
-## Quick Start
-
-**Requirements:** [Node.js 18+](https://nodejs.org/).
-
-### 1. Install into Antigravity
-- **Windows:** Double-click `install.bat` (or run `node scripts/install.mjs`)
-- **macOS / Linux:** Run `./install.sh` (or `node scripts/install.mjs`)
-
-### 2. Enable the Live Chat-Box Theme
-1. Open Antigravity → **Plugins → Busy Agy → Themes**
-2. Click **Apply** on **Busy Agy** *(Dark or Light)*
-3. *(If Busy Agy doesn’t appear immediately, refresh or restart Antigravity once.)*
-
-
----
-
 ## Scripts
 
 | Command | Description |
@@ -96,7 +206,7 @@ Busy Agy reacts automatically to Antigravity lifecycle hooks (`SessionStart`, `P
 | `npm run install-plugin` | Installs Busy Agy into `~/.gemini/config/plugins/busy-agy` |
 | `npm run uninstall-plugin` | Removes Busy Agy from `~/.gemini/config/plugins/busy-agy` |
 | `npm run preview` | Starts a local browser preview at `http://127.0.0.1:4319` |
-| `npm test` | Runs the full 44-check test suite (manifests, SVG geometry across all 25 states, hooks, per-chat isolation, MCP server) |
+| `npm test` | Runs the full test suite, including a clean install into a temporary folder (manifests, SVG geometry across all 25 states, hooks, per-chat isolation, MCP server) |
 
 ---
 

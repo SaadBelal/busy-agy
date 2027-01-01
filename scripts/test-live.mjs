@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { FINISH_MS, pictureFor, PRELOAD_MS, settle, Swapper } from '../lib/live-wallpaper.mjs';
+import { backToThinking, FINISH_MS, pictureFor, PRELOAD_MS, settle, Swapper } from '../lib/live-wallpaper.mjs';
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'busy-agy-live-'));
 fs.cpSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'themes'), path.join(root, 'themes'), { recursive: true });
@@ -22,6 +22,8 @@ assert.equal(s.step(reading, 1100), 'load');
 assert.equal(s.step(reading, 1000 + PRELOAD_MS), null);
 assert.equal(s.step(reading, 1100 + PRELOAD_MS), 'show');
 assert.equal(walls().chatColumn.src, reading);
+assert.equal(backToThinking({ act: 'reading', thinkAfter: 500 }, 499).act, 'reading');
+assert.equal(settle({ act: 'reading', thinkAfter: 500 }, 500).act, 'thinking', 'thinks again after a tool');
 assert.equal(settle({ act: 'done', updatedAt: 0 }, FINISH_MS).act, 'idle');
 assert.equal(settle({ act: 'done', updatedAt: 1 }, FINISH_MS).act, 'done');
 fs.rmSync(root, { recursive: true, force: true });

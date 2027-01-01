@@ -1,0 +1,4 @@
+# Same line endings for everyone: install.sh must be LF to run on macOS and Linux.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.gif binary

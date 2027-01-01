@@ -62,9 +62,6 @@
   </style>
   <!-- Dark Antigravity IDE backdrop -->
   <rect x="640" y="682" width="180" height="144" rx="12" fill="#0f1014"/>
-  <!-- State pill label -->
-  <rect x="652" y="692" width="78" height="18" rx="9" fill="#1b1c22" stroke="#2c2f3a" stroke-width="1"/>
-  <text x="691" y="704" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#9aa2b1">IDLE LOOP</text>
   <!-- Live animated 1C Busy Agy mascot -->
   <g class="mascot-idle">
       <animateTransform attributeName="transform" type="translate"

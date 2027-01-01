@@ -6,7 +6,3 @@ if ! command -v node >/dev/null 2>&1; then
   exit 1
 fi
 node scripts/install.mjs
-echo ""
-echo "Next step in Antigravity:"
-echo "  1. Open Plugins -> Busy Agy -> Themes"
-echo "  2. Click Apply on 'Busy Agy' (Dark or Light)"
