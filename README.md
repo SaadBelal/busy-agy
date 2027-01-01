@@ -61,12 +61,13 @@ Busy Agy reacts automatically to Antigravity lifecycle hooks (`SessionStart`, `P
 
 ## Features
 
-- **Live Chat-Box Mascot (`chatColumn` Animated SVG Theme):** Renders directly above your real Antigravity message box using native SVG `<animateTransform>` motion at a relaxed, cozy pace.
+- **25 Live Animations:** `idle`, `thinking`, `deepthink`, `coding`, `writing`, `reading`, `searching`, `browsing`, `running`, `testing`, `debugging`, `git`, `installing`, `deploying`, `waiting`, `swarm`, `compacting`, `sleeping`, `coffee`, `juggling`, `music`, `gaming`, `party`, `error`, and `done`.
+- **Live Chat-Box Mascot (`chatColumn` Animated SVG Theme):** Renders directly above your real Antigravity message box using native SVG SMIL (`<animate>` / `<animateTransform>`) motion for both mascot and props at a relaxed, cozy pace — with per-chat `conversationId` state isolation.
 - **Interactive 60fps Stage (MCP App):** Ask **"Open Busy Agy"** or **"Perch Busy Agy in chat"** for full interactivity:
-  - **Drag & Toss physics** with soft edge bounces
-  - **Click to hop** · **Double-click for a 360° zero-G backflip**
-  - **Cursor eye-tracking & petting** (rub Busy Agy's head for floating pixel hearts)
-  - **Toys:** Feed Stars (Busy Agy jumps to catch them!), Launch Pixel Rockets, 0G Drift mode, and adjustable subagent squad size (1–5)
+  - **Hero-first Stage + Mini Mode** with live hook ticker, floating pixel speech bubbles, and 150ms real-time sync
+  - **Drag & Toss physics** with ground contact shadow, landing squash-and-stretch, and soft edge bounces
+  - **Click to hop** · **Double-click for a 360° zero-G backflip** · **Cursor eye-tracking & head-rub petting** (pixel hearts!)
+  - **Toys:** Feed Stars, Bouncy Ball, Launch Pixel Rockets, 0G Drift mode, speed toggle (`65%` / `100%`), and adjustable subagent squad size (1–5)
   - **Wardrobe:** `1C Pure`, `Wizard`, `Pirate`, `Crown`, `Headphones`, `Halo`, `Orbit Ring`, and `Glint Eyes` (synced live with your chat-box wallpaper)
 - **Zero Dependencies:** Pure Node.js 18+ and self-contained HTML/SVG — no `npm install` needed.
 
@@ -100,7 +101,7 @@ Ask Antigravity:
 | `npm run install-plugin` | Installs Busy Agy into `~/.gemini/config/plugins/busy-agy` |
 | `npm run uninstall-plugin` | Removes Busy Agy from `~/.gemini/config/plugins/busy-agy` |
 | `npm run preview` | Starts a local browser preview at `http://127.0.0.1:4319` |
-| `npm test` | Runs the full 24-check test suite (manifests, SVG geometry, hooks, MCP server) |
+| `npm test` | Runs the full 44-check test suite (manifests, SVG geometry across all 25 states, hooks, per-chat isolation, MCP server) |
 
 ---
 

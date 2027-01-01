@@ -92,7 +92,7 @@ async function main() {
       );
     }
   } else if (eventName === 'PreToolUse') {
-    const mapped = mapToolToAction(toolName);
+    const mapped = mapToolToAction(toolName, payload.toolCall?.args || {});
     const prev = readState(undefined, conversationId);
     const nextSub = mapped.bumpSubagent
       ? Math.min(5, Math.max(2, (prev.subagentCount || 0) + 1))
@@ -110,16 +110,31 @@ async function main() {
   } else if (eventName === 'PostToolUse') {
     const prev = readState(undefined, conversationId);
     const isSubagent = /(subagent|swarm)/i.test(toolName);
+    const hasError = Boolean(payload.error);
     writeState(
       {
-        detail: toolName ? `finished ${toolName}` : prev.detail,
+        ...(hasError ? { act: 'error' } : {}),
+        detail: hasError
+          ? `error in ${toolName || 'tool'}`
+          : (toolName ? `finished ${toolName}` : prev.detail),
         subagentCount: isSubagent ? Math.max(0, (prev.subagentCount || 1) - 1) : prev.subagentCount,
       },
       undefined,
       conversationId,
     );
   } else if (eventName === 'Stop') {
-    if (payload.fullyIdle === false) {
+    if (payload.terminationReason === 'ERROR' || payload.error) {
+      writeState(
+        {
+          act: 'error',
+          detail: 'stopped on error',
+          toolName: '',
+          subagentCount: 0,
+        },
+        undefined,
+        conversationId,
+      );
+    } else if (payload.fullyIdle === false) {
       writeState(
         {
           act: 'waiting',

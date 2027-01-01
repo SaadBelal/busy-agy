@@ -116,12 +116,28 @@ function testSvgGeometryAndAnimations() {
   const expectedMarkers = {
     idle: 'mascot-idle',
     thinking: 'orbit-dots',
+    deepthink: 'bulb-glow',
     coding: 'rise1',
+    writing: '#F8FAFC',
     reading: 'scan',
     searching: 'search-sweep',
+    browsing: '#2563EB',
     running: '#4ADE80',
+    testing: '#4ADE80',
+    debugging: 'bug-zap',
+    git: 'git-tree',
+    installing: 'pkg-box',
+    deploying: 'rocket-launch',
     waiting: 'wait-bar',
     swarm: 'mini-bob1',
+    compacting: '#C084FC',
+    sleeping: 'sleep-z',
+    coffee: 'coffee-mug',
+    juggling: 'juggle-orbs',
+    music: 'music-notes',
+    gaming: 'gamepad',
+    party: 'party-fireworks',
+    error: 'error-shake',
     done: 'mascot-done',
   };
 
@@ -192,18 +208,24 @@ function testHooksAndHoldWindow() {
 
   check('PreToolUse maps all Antigravity toolCall.name categories', () => {
     const cases = [
-      ['edit_file', 'coding'],
-      ['apply_edits', 'coding'],
-      ['read_file', 'reading'],
-      ['quick_outline', 'reading'],
-      ['batch_search', 'searching'],
-      ['search_web', 'searching'],
-      ['run_command', 'running'],
-      ['run_checks', 'running'],
-      ['invoke_subagent', 'swarm'],
+      ['edit_file', {}, 'coding'],
+      ['apply_edits', {}, 'coding'],
+      ['write_file', {}, 'writing'],
+      ['read_file', {}, 'reading'],
+      ['quick_outline', {}, 'reading'],
+      ['batch_search', {}, 'searching'],
+      ['search_web', {}, 'browsing'],
+      ['run_command', { CommandLine: 'npm run build' }, 'running'],
+      ['run_command', { CommandLine: 'npm test' }, 'testing'],
+      ['run_command', { CommandLine: 'git status' }, 'git'],
+      ['run_command', { CommandLine: 'git push origin main' }, 'deploying'],
+      ['run_command', { CommandLine: 'npm install' }, 'installing'],
+      ['run_command', { CommandLine: 'npx eslint .' }, 'debugging'],
+      ['run_checks', {}, 'running'],
+      ['invoke_subagent', {}, 'swarm'],
     ];
-    for (const [tool, expectedAct] of cases) {
-      const st = runHook('PreToolUse', { toolCall: { id: `id_${tool}`, name: tool, args: {} } });
+    for (const [tool, args, expectedAct] of cases) {
+      const st = runHook('PreToolUse', { toolCall: { id: `id_${tool}`, name: tool, args } });
       assert.equal(st.act, expectedAct, `${tool} should map to ${expectedAct}`);
     }
   });
@@ -245,6 +267,13 @@ function testHooksAndHoldWindow() {
     assert.equal(st.subagentCount, 0);
     const svg = fs.readFileSync(path.join(TMP_DIR, 'assets', 'chat-mascot.svg'), 'utf8');
     assert.ok(svg.includes('mascot-done'));
+  });
+
+  check('PostToolUse error and Stop(ERROR) switch to error animation', () => {
+    let st = runHook('PostToolUse', { toolCall: { id: 'e1', name: 'run_command' }, error: 'exit 1' });
+    assert.equal(st.act, 'error');
+    st = runHook('Stop', { terminationReason: 'ERROR', error: 'boom' });
+    assert.equal(st.act, 'error');
   });
 
   check('Separate state per chat isolates conv-A and conv-B independently', () => {
