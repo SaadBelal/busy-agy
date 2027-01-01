@@ -86,11 +86,6 @@ Busy Agy reacts automatically to Antigravity lifecycle hooks (`SessionStart`, `P
 2. Click **Apply** on **Busy Agy** *(Dark or Light)*
 3. *(If Busy Agy doesn’t appear immediately, refresh or restart Antigravity once.)*
 
-### 3. Try the Interactive Stage
-Ask Antigravity:
-- *"Open Busy Agy"* — launches the interactive side-panel stage
-- *"Perch Busy Agy in chat"* — perches Busy Agy inline inside the chat
-- *"Put a wizard hat on Busy Agy"* — changes Busy Agy’s wardrobe live
 
 ---
 
