@@ -15,7 +15,7 @@ function buildPreviewCard(state, label, promptText, viewBox) {
   const raw = renderMascotSvg({ ...state, perch: 'box' });
   const styleMatch = raw.match(/<style>[\s\S]*?<\/style>/);
   const styleBlock = styleMatch ? styleMatch[0] : '';
-  const bodyMatch = raw.match(/<\/style>\s*([\s\S]*?)\s*<\/svg>/);
+  const bodyMatch = raw.match(/<g transform="translate\(-840[^>]*>\s*([\s\S]*?)\s*<\/g>\s*<\/svg>\s*<\/svg>/);
   const mascotGroup = bodyMatch ? bodyMatch[1] : '';
 
   const [vx, vy, vw, vh] = viewBox;

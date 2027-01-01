@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline';
 import { fileURLToPath } from 'node:url';
-import { readState, VALID_ACTS, VALID_HATS, VALID_PERCHES, writeState } from '../lib/state.mjs';
+import { startWallpaperClock } from '../lib/live-wallpaper.mjs';
+import { readState, resolveStatePath, VALID_ACTS, VALID_HATS, VALID_PERCHES, writeState } from '../lib/state.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -173,6 +174,10 @@ function handleToolCall(name, args = {}) {
   }
 
   return null;
+}
+
+if (!process.env.BUSY_AGY_SKIP_SVG && !process.env.BUSY_AGY_SVG_ROOT) {
+  startWallpaperClock(ROOT_DIR, resolveStatePath(DATA_DIR), () => readState(DATA_DIR));
 }
 
 const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
